@@ -159,3 +159,6 @@ __pycache__/
 # Company logo asset: kept locally, not tracked
 docs/raw/design-system/logo/company_logo.svg
 /.playwright-mcp/
+
+# Local Claude Code settings (per developer, not shared)
+.claude/settings.local.json

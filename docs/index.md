@@ -29,11 +29,11 @@
 | Version | 1.0.0 |
 | Type | React Design System + Component Library |
 | Build | Vite (ESM + UMD) |
-| Used By | astra (re-exports prati) |
+| Peers | React 19, Material UI 7, Emotion |
 
 ## High-Level Vision
 
-Prati is the UI layer of the Astra ecosystem. It owns 90 React components organized by Atomic Design, Material UI 7 theming with design tokens, and localization infrastructure (`LanguageContext`, `useLanguage`, `LanguageSelector`). The architecture layer ([Astra](https://github.com/NikhilVijayakumar/astra)) depends on Prati and provides state management, API patterns, and `LanguageProvider`.
+Prati is a standalone React design system and component library. It owns 89 React components organized by Atomic Design, Material UI 7 theming with design tokens, and localization infrastructure (`LanguageContext`, `LanguageProvider`, `useLanguage`, `LanguageSelector`). It depends on no state-management or architecture library: components are stateless and take data and callbacks as props, so an application connects whatever state source it uses.
 
 ## Dependency Stack
 
@@ -94,13 +94,15 @@ src/
 ### Localization (src/common/localization/)
 - **Key:** `LanguageContext`, `useLanguage()`, `LanguageSelector`
 - **Usage:** `useLanguage()` → `{ literal, currentLanguage, setCurrentLanguage, availableLanguages }`
-- **Provider:** Supplied by Astra's `LanguageProvider` — Prati owns context + consumer side only
+- **Provider:** `LanguageProvider` (or `PratiProviders`, which composes the theme and language providers in the required order)
 
 ### Component Library (src/common/components/)
-- **Atoms (5):** `StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`
-- **Molecules (6):** `Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`
-- **Organisms (32):** `DataTable`, `FileTree`, `TerminalViewer`, `DrawerComponent`, `ToolbarComponent`, `FormLayout`, and 26 more
-- **Templates (3):** `PageHeader`, `SummaryPanel`, `HeroSection`
+- **Atoms (7):** `StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`, `StatusMessage`, `LockedChip`
+- **Molecules (20):** `Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`, `ConfirmDialog`, `FormDialog`, `CopyBox`, `AgentSelect`, and 10 more
+- **Organisms (58):** `DataTable`, `FileTree`, `TerminalViewer`, `DrawerComponent`, `ToolbarComponent`, `FormLayout`, `EntityCrudScreen`, `PtyTerminal`, `StatusStepper`, `FilterBar`, and 48 more
+- **Templates (4):** `PageHeader`, `SummaryPanel`, `HeroSection`, `AppShell`
+
+The full catalog is in `README.md`; the names above are examples, not the complete list.
 
 ## Concept Mapping
 
@@ -122,7 +124,7 @@ src/
 
 ### Localization Consumer Flow
 ```
-(Astra's LanguageProvider wraps app) → LanguageContext populated → useLanguage() → literal['key'] → UI text
+(LanguageProvider wraps app) → LanguageContext populated → useLanguage() → literal['key'] → UI text
 ```
 
 ### Component Creation
@@ -177,7 +179,7 @@ npm run build → Vite + vite-plugin-dts → dist/prati.es.js (externalizes reac
 - All components stateless — data via props only
 - Use `useLanguage()` — never hardcode UI strings in components
 - Follow Atomic Design methodology — atoms have no internal dependencies on other components
-- `LanguageSelector` and `useLanguage` require a `LanguageProvider` ancestor (provided by Astra or consumer)
+- `LanguageSelector` and `useLanguage` require a `LanguageProvider` ancestor
 
 ## API Surface
 
@@ -186,4 +188,3 @@ See: `src/lib.ts`
 ## Maintenance
 
 - Version: 1.0.0
-- Consumed by: astra (`file:../Prati` locally)

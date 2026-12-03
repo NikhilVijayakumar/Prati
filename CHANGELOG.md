@@ -21,7 +21,7 @@ First stable release. This is a **major** version: the default theme changed and
 - **Terminal, agents and jobs:** `PtyTerminal`, `TerminalTabs`, `AgentLauncher`, `AgentSelect`, `JobList`, `ServiceStatusList`, `CheckedValueForm`.
 - **Metrics and filters:** `FilterBar`, `MetricsTable`, `DrillDownPanel`, `RankChart`, `TrendChart`, `ShareChart`.
 - **Tokens:** `radius`, `layout`, `zLayers`, `colors.modes`; typography variants `hero` (dashboard figures) and `overline`; spacing policy documented (4px base unit, 8px rhythm).
-- 90 components in total. All new components take their labels from props or language keys, use theme roles instead of hard-coded colors, and are covered by unit tests.
+- 89 components in total across the four tiers. All new components take their labels from props or language keys, use theme roles instead of hard-coded colors, and are covered by unit tests.
 
 ### Fixed
 
