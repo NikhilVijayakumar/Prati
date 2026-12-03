@@ -26,7 +26,7 @@
 | Key | Value |
 |-----|-------|
 | Name | prati |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Type | React Design System + Component Library |
 | Build | Vite (ESM + UMD) |
 | Peers | React 19, Material UI 7, Emotion |
@@ -187,4 +187,4 @@ See: `src/lib.ts`
 
 ## Maintenance
 
-- Version: 1.0.0
+- Version: 1.0.1
