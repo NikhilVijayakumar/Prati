@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+Release-pipeline fix. There are no code changes since 1.0.0.
+
+- `1.0.0` was **never published**: its publish run failed because `package-lock.json` was out of sync with `package.json` (`npm ci` could not install the xterm and x-charts dev dependencies). The lockfile is fixed, and a clean checkout now passes install, lint, tests, build and pack. Everything described under 1.0.0 below ships in 1.0.1.
+- `docs/index.md` and the version references now read 1.0.1.
+
 ## 1.0.0
 
 First stable release. This is a **major** version: the default theme changed and one export was removed.
