@@ -18,7 +18,7 @@ Atoms are the smallest building blocks in the Atomic Design system. They represe
 - **No state logic:** Presentational only, no business logic
 - **Composable:** Combine to form molecules
 
-## Atom Components in Astra
+## Atom Components in Prati
 
 | Component       | Purpose                                              |
 | --------------- | ---------------------------------------------------- |

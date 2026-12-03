@@ -84,7 +84,7 @@ src/
 ### Design Tokens (src/theme/tokens/)
 - **Colors:** Indigo primary (`#575BF0` light / `#7678F3` dark), warm stone light and deep navy dark (`#0B1120`) surfaces, gold accent role, semantic status; contrast enforced by `colors.test.ts`
 - **Spacing:** Base 4px — `spacing.xs=1`, `spacing.md=2`, `spacing.lg=3` etc. (MUI 8px multiplier)
-- **Typography:** 8 standard + 10 custom variants (`monoBody`, `monoCaption`, `body2Medium`, `splashTitle`, `micro`, `overline`, `hero`, ...)
+- **Typography:** the standard MUI variants plus 9 custom ones (`monoBody`, `monoCaption`, `body2Medium`, `body2Bold`, `captionBold`, `micro`, `splashTitle`, `splashSubtitle`, `hero`) and a restyled `overline`
 
 ### Theming (src/common/theme/, src/theme/)
 - **Key:** `ThemeProvider`, `ThemeToggle`, `useTheme`, `lightTheme`, `darkTheme`, `createPratiTheme`

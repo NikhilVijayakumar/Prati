@@ -11,4 +11,4 @@ sources:
 
 # Prati Product Scope
 
-Prati is a React design system and component library. It provides reusable UI components, theming, localization, prototype support and template rendering. It can be used independently of Astra. Routing, general application state management and backend services are outside its stated product scope.
+Prati is a React design system and component library. It provides reusable UI components, theming, localization, prototype support and template rendering. It depends on no state-management or architecture library. Routing, general application state management and backend services are outside its stated product scope.

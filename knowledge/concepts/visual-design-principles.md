@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: "Visual Design Principles"
-description: "Astra design guidance emphasizes clarity, precision and restraint."
+description: "Prati design guidance emphasizes clarity, precision and restraint."
 status: draft
 generated: { by: openai/codex, at: 2026-10-30T00:00:00Z }
 sources:

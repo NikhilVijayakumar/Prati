@@ -1,8 +1,8 @@
-This file is the **Translation Layer**. It tells the Agent exactly how to map your high-level JavaScript/TypeScript theme objects (like `colors.neutral`) into the CSS variables used in **Astra** mockups.
+This file is the **Translation Layer**. It tells the Agent exactly how to map your high-level JavaScript/TypeScript theme objects (like `colors.neutral`) into the CSS variables used in **Prati** mockups.
 
 ---
 
-# 🎨 Astra: MUI Token Mapping & Variable Logic
+# 🎨 Prati: MUI Token Mapping & Variable Logic
 
 > **Version:** 1.0.0
 > **Status:** Mandatory Mapping for Antigravity Agent Synthesis
@@ -11,7 +11,7 @@ This file is the **Translation Layer**. It tells the Agent exactly how to map yo
 
 The Agent must strictly follow the functional mapping from the React `colors.ts` and `appTheme.ts` files to CSS variables.
 
-| React Theme Property | Astra CSS Variable | Semantic Context |
+| React Theme Property | Prati CSS Variable | Semantic Context |
 | --- | --- | --- |
 | `palette.primary.main` | `--mui-primary-main` | Primary actions and highlights. |
 | `palette.secondary.main` | `--mui-secondary-main` | Secondary UI elements. |
@@ -93,6 +93,6 @@ The Agent must inject these tags into the HTML to assist the **Verification Proj
 
 ---
 
-### Next Step for Astra
+### Next Step for Prati
 
 With the logic and tokens defined, the next step is to integrate these tokens into the React MUI theme provider and ensure all components reference `var(--mui-*)` CSS variables.

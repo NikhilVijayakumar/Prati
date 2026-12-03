@@ -1,4 +1,4 @@
-# Astra Design System
+# Prati Design System
 
 > Premium Best-in-Class, Award-Winning Design System
 > Dark & Light Theme · Dual-Mode · General-Purpose UI Framework
@@ -32,7 +32,7 @@
 
 ## 1. Brand Philosophy
 
-**Astra is a premium general-purpose UI framework. The interface must communicate calm authority, precision, and trust — comparable in quality to Apple, Stripe, and Notion.**
+**Prati is a premium general-purpose UI framework. The interface must communicate calm authority, precision, and trust — comparable in quality to Apple, Stripe, and Notion.**
 
 > Great design removes friction and reveals clarity.
 
@@ -59,20 +59,7 @@ The brand rests on three non-negotiable pillars:
 
 ### Brand Identity
 
-**Logo**
-
-The Astra logo is at `docs/raw/design/logo/company_logo.svg`.
-
-| Element | Value |
-|---------|-------|
-| Primary mark | `#029AFF` / `#019AFF` / `#0099FF` (brand blue tones) |
-| Secondary mark | `#FCFEFF` / `#FAFDFF` (light tones) |
-| Logo file | `docs/raw/design/logo/company_logo.svg` |
-
-The brand blue `#029AFF` serves as the **secondary accent** in the design system (alongside the primary accent: `#575BF0` light / `#7678F3` dark). Use `#029AFF` for:
-- Branded navigation elements (sidebar icons, section markers)
-- External-facing UI (public pages, marketing surfaces)
-- Status indicators requiring brand recognition
+A logo asset is not part of this repository. Accent colors come only from the theme roles in the Color System section (`primary`, `secondary`, `tertiary` and the status roles); do not introduce another brand color in components. An application that has its own brand passes its colors to `createPratiTheme`.
 
 Use the `primary` role for:
 - Primary actions and CTAs (buttons, links, focus rings)
@@ -738,18 +725,19 @@ Filters allow users to **narrow a dataset by one or more criteria**.
 
 ### State Handler Pattern
 
-Use `AppStateHandler` from Astra for consistent state routing:
+Use `AsyncStateView` for consistent state routing. It reads a plain `{ status, data, error }` shape, so any state source can feed it:
 
 ```tsx
-<AppStateHandler
-  appState={state}
-  SuccessComponent={DataView}
-  emptyCondition={(data) => data.length === 0}
-  errorMessage="Failed to load data"
-/>
+<AsyncStateView
+  state={viewState}
+  isEmpty={(data) => data.length === 0}
+  errorTitle="Failed to load data"
+>
+  {(data) => <DataView data={data} />}
+</AsyncStateView>
 ```
 
-This component handles LOADING → ERROR → SUCCESS → EMPTY transitions automatically.
+This component handles the idle/loading → error → empty → ready transitions in one place.
 
 ### Z-Index Scale
 
@@ -1278,7 +1266,7 @@ Apply before releasing any screen, component, or interface.
 
 ### Final Standard
 
-> If a screen feels visually effortless, it has likely achieved the Astra design quality standard.
+> If a screen feels visually effortless, it has likely achieved the Prati design quality standard.
 > 
 > Premium design is not about adding more. It is about removing everything unnecessary.
 
@@ -1377,9 +1365,9 @@ States covered:
 - `isSuccess + data` → renders `SuccessComponent`
 
 
-### Astra Components Quick Reference
+### Components Quick Reference
 
-| Astra Component | Import Path | When to Use |
+| Component | Import Path | When to Use |
 |----------------|-------------|-------------|
 | `StatusDot` | `@/common/components/atoms/StatusDot` | Status indicators |
 | `SeverityBadge` | `@/common/components/atoms/SeverityBadge` | Severity labels |
@@ -1392,7 +1380,7 @@ States covered:
 | `DataTable` | `@/common/components/organisms/DataTable` | Tabular data |
 | `FileViewerRouter` | `@/common/components/organisms/FileViewerRouter` | File previews |
 | `DrawerComponent` | `@/common/components/organisms/DrawerComponent` | Side panels |
-| `AppStateHandler` | `@/common/components/organisms/AppStateHandler` | State routing |
+| `AsyncStateView` | `@/common/components/organisms/AsyncStateView` | State routing |
 | `PageHeader` | `@/common/components/templates/PageHeader` | Page headings |
 | `SummaryPanel` | `@/common/components/templates/SummaryPanel` | Summary sections |
 | `HeroSection` | `@/common/components/templates/HeroSection` | Hero/landing |
@@ -1401,7 +1389,7 @@ States covered:
 
 ## 18. Huashu Design Enhancements
 
-Astra incorporates principles from Huashu Design to ensure mockups and implementations are **intentional, non-generic, and crafted**.
+Prati incorporates principles from Huashu Design to ensure mockups and implementations are **intentional, non-generic, and crafted**.
 
 ### Variant / Tweaks System
 
@@ -1485,8 +1473,7 @@ HTML mockups must remain stateless blueprints:
 | `docs/raw/design-system/mockups/navigation.md` | Navigation and appbar patterns |
 | `docs/raw/design-system/mockups/theme-and-localization.md` | Theme provider and i18n integration |
 | `docs/raw/design-system/mockups/workflow.md` | Mockup → implementation pipeline |
-| `docs/raw/design-system/logo/company_logo.svg` | Astra logo |
 
 ---
 
-*Last updated: May 2026 · Astra Design System*
+*Last updated: May 2026 · Prati Design System*

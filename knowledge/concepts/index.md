@@ -5,7 +5,7 @@
 - [Prototype Runtime](prototype-runtime.md) — Interactive prototypes simulate workflows without production services.
 - [Template Rendering](template-rendering.md) — Handlebars templates produce content from supplied data.
 
-- [Visual Design Principles](visual-design-principles.md) — Astra design guidance emphasizes clarity, precision and restraint.
+- [Visual Design Principles](visual-design-principles.md) — Prati design guidance emphasizes clarity, precision and restraint.
 - [Visual Tokens and Surfaces](visual-tokens-and-surfaces.md) — Design guidance describes semantic color, spacing, typography and elevation.
 - [Visual Interface Patterns](visual-patterns.md) — Design guidance describes reusable patterns for common interface structures.
 - [Accessibility and Inclusive Design](accessibility-and-inclusive-design.md) — Design guidance covers semantics, keyboard access, visual contrast and readable layouts.

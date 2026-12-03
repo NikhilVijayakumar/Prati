@@ -1,8 +1,8 @@
-# Astra — Premium Brand Guideline
+# Prati — Premium Brand Guideline
 
 ## Brand Position
 
-**Astra is positioned as a premium digital product brand focused on clarity, craftsmanship, and quiet confidence.**
+**Prati is positioned as a premium digital product brand focused on clarity, craftsmanship, and quiet confidence.**
 
 The brand should feel comparable in quality to products from companies like:
 
@@ -18,7 +18,7 @@ The experience must communicate:
 • modern elegance
 • intelligence
 
-Astra should **never feel trendy or loud**.
+Prati should **never feel trendy or loud**.
 
 ---
 
@@ -26,7 +26,6 @@ Astra should **never feel trendy or loud**.
 
 ### Foundation
 
-The name **Astra** means *star*.
 The brand identity reflects **precision, clarity, and vision**.
 
 Core philosophy:
@@ -110,7 +109,7 @@ Never allow accents to dominate the interface.
 
 # 4. Logo Identity
 
-The Astra logo must communicate **clarity and structural balance**.
+The Prati logo must communicate **clarity and structural balance**.
 
 Characteristics:
 
@@ -139,7 +138,7 @@ Maintain generous clear space around the logo.
 
 Typography defines the **voice of the brand**.
 
-Astra typography must feel:
+Prati typography must feel:
 
 • modern
 • elegant
@@ -182,7 +181,7 @@ Whitespace is considered a **design asset**, not empty space.
 
 # 7. Visual Style
 
-Astra interfaces should feel **light and refined**.
+Prati interfaces should feel **light and refined**.
 
 Preferred characteristics:
 
@@ -251,7 +250,7 @@ Motion should guide attention rather than entertain.
 
 # 11. Brand Voice
 
-Astra communication should be:
+Prati communication should be:
 
 • clear
 • calm
@@ -292,7 +291,7 @@ It is about **removing everything unnecessary**.
 
 ---
 
-✅ **Key principle for Astra**
+✅ **Key principle for Prati**
 
 > Premium brands win awards through restraint, precision, and consistency.
 

@@ -1,11 +1,11 @@
-# 🎨 Astra: Theme Logic & Visual Contract
+# 🎨 Prati: Theme Logic & Visual Contract
 
 > **Version:** 1.0.0
 > **Status:** Mandatory Enforcement for Antigravity Agent Synthesis
 
 ## 1. The Multi-Mode Strategy
 
-Astra mockups must support a **single-source, dual-output** theme model. The Agent uses semantic tokens, and the CSS foundations handle the value shifts.
+Prati mockups must support a **single-source, dual-output** theme model. The Agent uses semantic tokens, and the CSS foundations handle the value shifts.
 
 * **Mode Switcher:** The `master.html` template provides a toggle that flips the `[data-theme]` attribute on the `<body>`.
 * **Variable Inheritance:** All component styles must inherit from `var(--mui-...)`. Hardcoded Hex, RGB, or HSL values are strictly prohibited.

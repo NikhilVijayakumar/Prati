@@ -2,16 +2,16 @@
 
 For project knowledge and change planning, start with [knowledge](knowledge/index.md), [requirements](docs/requirements/README.md), and the [OpenSpec workflow](openspec/README.md). These initial knowledge and requirement documents are drafts.
 
-A **React design system and component library** providing 46 UI components organized by Atomic Design, Material UI 7 theming with design tokens, localization infrastructure, an interactive prototype runtime, and a Handlebars template renderer.
+A **React design system and component library** providing 89 UI components organized by Atomic Design, Material UI 7 theming with design tokens, localization infrastructure, an interactive prototype runtime, and a Handlebars template renderer.
 
-Prati is a standalone UI library — it pairs with [Astra](https://github.com/NikhilVijayakumar/astra) for MVVM architecture and state management, but works independently as a design system.
+Prati is a standalone UI library. It depends on no state-management or architecture library: components are stateless and take data and callbacks as props, so they work with whatever state you use.
 
 > **For full documentation and AI context, see [docs/raw/](docs/raw/)** — component catalog, design system rules, theming, and atomic design methodology.
 
 ## What Prati Is Not
 
 - Not a routing library — use React Router or your framework's router
-- Not a state management solution — use Astra, Redux, or Zustand
+- Not a state management solution — bring your own (Redux, Zustand, plain hooks)
 - Not a backend service — Prati is purely a UI layer
 - Not an application framework — Prati provides components, not application structure
 
@@ -230,16 +230,18 @@ Prati
 └── Templates       — Handlebars HTML rendering
 ```
 
-## Used With Astra
+## Connecting Your State
 
-Prati components and hooks are consumed directly from `"prati"`. [Astra](https://github.com/NikhilVijayakumar/astra) provides the MVVM architecture layer:
+Prati components take plain props, so any state source works. For example, `AsyncStateView` reads a plain `{ status, data, error }` shape and `EntityCrudScreen` takes its rows, form values and handlers as props:
 
 ```tsx
-import { AppStateHandler, useDataState } from "@nikhilvijayakumar/prati";
-import { DataTable } from "@nikhilvijayakumar/prati";
-```
+import { AsyncStateView, DataTable } from "@nikhilvijayakumar/prati";
 
-See [Astra](https://github.com/NikhilVijayakumar/astra) for ViewModel, repository, and API layer integration.
+// map whatever your state library returns to { status: "idle" | "loading" | "error" | "ready", data, error }
+<AsyncStateView state={{ status: "ready", data: rows }} isEmpty={(r) => r.length === 0}>
+  {(r) => <DataTable columns={columns} data={r} keyField="id" />}
+</AsyncStateView>
+```
 
 ## Development
 
@@ -255,7 +257,7 @@ npm run coverage   # istanbul coverage
 ```
 src/
   common/
-    components/     # atoms, molecules, organisms, templates (46 components)
+    components/     # atoms, molecules, organisms, templates (89 components)
     localization/   # LanguageProvider, LanguageContext, useLanguage, LanguageSelector
     theme/          # ThemeProvider, ThemeToggle
   proto-runtime/    # Interactive prototype generator (navigation, persistence, mock data, workflows)

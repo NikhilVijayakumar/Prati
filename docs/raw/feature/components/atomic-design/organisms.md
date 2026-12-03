@@ -18,7 +18,7 @@ Organisms are complex UI sections composed of multiple molecules and atoms. They
 - **Discrete sections:** Form recognizable interface pieces
 - **Self-contained:** Complete functional units within a page
 
-## Organism Components in Astra
+## Organism Components in Prati
 
 The organism tier contains complex components including:
 

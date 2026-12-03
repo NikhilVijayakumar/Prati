@@ -1,4 +1,4 @@
-# 🌍 Astra: Localization (L10n) & Internationalization (i18n)
+# 🌍 Prati: Localization (L10n) & Internationalization (i18n)
 
 > **Version:** 1.0.0
 > **Status:** Mandatory Enforcement for Antigravity Agent Synthesis
@@ -117,7 +117,7 @@ Localization changes can introduce accessibility regressions. These rules apply 
 
 * Always set `lang` attribute on `<html>` to the active locale code (`en`, `ml`, `hi`, etc.).
 * Screen readers use `lang` to switch pronunciation engines. Without it, assistive technology reads Malayalam text with English phoneme rules — unintelligible output.
-* For inline multilingual content (e.g., a product name in English within a Malayalam page), use `lang` on the specific element: `<span lang="en">Astra</span>`.
+* For inline multilingual content (e.g., a product name in English within a Malayalam page), use `lang` on the specific element: `<span lang="en">Prati</span>`.
 
 ### Focus and Keyboard in RTL
 

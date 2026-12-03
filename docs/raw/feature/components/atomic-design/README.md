@@ -1,12 +1,12 @@
 # Atomic Design Methodology
 
-**Purpose:** Establishes classification rules for UI components in Astra, ensuring consistent composition patterns across the library.
+**Purpose:** Establishes classification rules for UI components in Prati, ensuring consistent composition patterns across the library.
 
 ## Overview
 
 Atomic Design provides a methodology for constructing user interfaces by breaking them down into discrete, composable units. Originally developed by Brad Frost, this approach structures components from simple primitives to complex compositions.
 
-### Why Atomic Design for Astra?
+### Why Atomic Design for Prati?
 
 - **Predictability:** Components follow explicit classification rules
 - **Reusability:** Clear boundaries enable confident composition

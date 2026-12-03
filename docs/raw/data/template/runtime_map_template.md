@@ -1,6 +1,6 @@
 # Module Architecture Contract
 
-> Architecture governance contract for a single Astra library module.
+> Architecture governance contract for a single Prati library module.
 > Part of: features → invariants → module-map → audit-governance
 
 ---
@@ -189,7 +189,7 @@ N/A: [ ] Not a data module
 - [ ] React / React DOM
 - [ ] MUI packages
 - [ ] Emotion
-- [ ] Astra own modules
+- [ ] Prati own modules
 - [ ] Standard TS / language utilities
 
 ### Forbidden

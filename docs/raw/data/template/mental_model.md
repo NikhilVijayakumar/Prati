@@ -1,6 +1,6 @@
 | Layer                                          | Equivalent                                  | Purpose                                                                                                                 |
 |------------------------------------------------|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| `docs/raw/features/`                           | Platform capability specifications          | Defines what Astra provides                                                                                             |
+| `docs/raw/features/`                           | Platform capability specifications          | Defines what Prati provides                                                                                             |
 | `docs/raw/architecture/invariants/`            | Constitutional architecture law             | Defines non-negotiable system rules                                                                                     |
 | `docs/raw/architecture/runtime-map/`           | Runtime governance contracts                | Defines authority, ownership, flow                                                                                      |
 | `docs/raw/architecture/composition-map/`       | UI + MVVM sovereignty map                   | Defines composition and layering boundaries                                                                             |
