@@ -1,4 +1,4 @@
-# Astra Design System
+# Prati Design System
 
 > Premium Best-in-Class, Award-Winning Design System
 > Dark & Light Theme · Dual-Mode · General-Purpose UI Framework
@@ -32,7 +32,7 @@
 
 ## 1. Brand Philosophy
 
-**Astra is a premium general-purpose UI framework. The interface must communicate calm authority, precision, and trust — comparable in quality to Apple, Stripe, and Notion.**
+**Prati is a premium general-purpose UI framework. The interface must communicate calm authority, precision, and trust — comparable in quality to Apple, Stripe, and Notion.**
 
 > Great design removes friction and reveals clarity.
 
@@ -59,22 +59,9 @@ The brand rests on three non-negotiable pillars:
 
 ### Brand Identity
 
-**Logo**
+A logo asset is not part of this repository. Accent colors come only from the theme roles in the Color System section (`primary`, `secondary`, `tertiary` and the status roles); do not introduce another brand color in components. An application that has its own brand passes its colors to `createPratiTheme`.
 
-The Astra logo is at `docs/raw/design/logo/company_logo.svg`.
-
-| Element | Value |
-|---------|-------|
-| Primary mark | `#029AFF` / `#019AFF` / `#0099FF` (brand blue tones) |
-| Secondary mark | `#FCFEFF` / `#FAFDFF` (light tones) |
-| Logo file | `docs/raw/design/logo/company_logo.svg` |
-
-The brand blue `#029AFF` serves as the **secondary accent** in the design system (alongside primary accent `#5A60F5`). Use `#029AFF` for:
-- Branded navigation elements (sidebar icons, section markers)
-- External-facing UI (public pages, marketing surfaces)
-- Status indicators requiring brand recognition
-
-Use `#5A60F5` for:
+Use the `primary` role for:
 - Primary actions and CTAs (buttons, links, focus rings)
 - Interactive states (hover, active, selected)
 - Informational UI cues
@@ -131,74 +118,84 @@ Instead of vague prompts like "make it premium," use:
 
 > All values consumed via CSS variables. Never hardcode hex values in component styles.
 
-### Brand Accent
+### Roles
 
-```ts
-primary:       '#5A60F5'   // Soft indigo — CTAs, primary actions, focus rings
-primaryHover:  '#5255DF'   // Darker — interactive states
-brand:         '#029AFF'   // Astra brand blue — navigation, branded elements, external UI
-brandHover:    '#019AFF'   // Darker brand blue — interactive brand states
-secondary:     '#8a8f98'   // Neutral secondary — icons, subtle elements
-```
+Colors are defined once per mode in `src/theme/tokens/colors.ts` (`colors.modes.light` / `colors.modes.dark`). Each role has `main`, `dark` (hover), `light` (decorative tint) and `contrastText` (text on a filled `main`). Dark and light share one structure; only the values differ.
+
+| Role | Light `main` | Dark `main` | Use |
+|---|---|---|---|
+| `primary` (indigo) | `#575BF0` | `#7678F3` | CTAs, links, focus rings, selected state |
+| `secondary` (teal) | `#04788C` | `#06B6D4` | Supporting emphasis |
+| `tertiary` (gold) | `#996206` | `#F59E0B` | Accent, **for meaning only**; never a default component color |
+| `success` | `#117F3A` | `#16A34A` | Success states |
+| `error` | `#D82323` | `#E35454` | Errors, destructive actions |
+| `warning` | `#BE480A` | `#EA580C` | Warnings |
+| `info` | `#0275B0` | `#028CD4` | Informational |
+
+Filled text (`contrastText`) is the canvas color in light mode (`#F5F5F4`) and the dark canvas (`#0B1120`) in dark mode: never pure white or pure black. In dark mode the hover shade (`dark`) is **lighter** than `main`, because a darker fill would drop below 4.5:1 against the dark filled text. `light` shades are decorative (tints, borders) and never carry text.
+
+The legacy keys `colors.primary`, `colors.primaryHover`, `colors.secondary`, `colors.status.*`, `colors.background.*` and `colors.text.*` still exist and hold the light-mode values.
 
 ### Light Mode Palette
 
 ```ts
-// Backgrounds
-background.default:  '#F5F5F7'   // Barely gray — never pure white
-background.paper:    '#FFFFFF'   // Elevated surfaces — cards, modals
+// Backgrounds (warm stone, never pure white)
+background.default:  '#F5F5F4'   // Canvas
+background.paper:    '#FAFAF9'   // Elevated surfaces: cards, modals
 
 // Text
-text.primary:    '#111318'   // Near-black — headings, body
-text.secondary:  '#687076'   // Muted — captions, metadata, hints
+text.primary:    '#1C1917'   // Charcoal: headings, body (16.0:1 on canvas)
+text.secondary:  '#57534E'   // Muted: captions, metadata, hints (7.0:1)
+text.disabled:   '#A8A29E'   // Disabled only (exempt from AA)
 
-// Borders
-border:  'rgba(0, 0, 0, 0.08)'  // Hairline separators
+// Borders and dividers (decorative)
+border / divider:  'rgba(0, 0, 0, 0.08)'
 
-// Dividers
-divider:  '#E5E7EB'  // Neutral 200 range
+// Input and outline borders (UI parts: 3:1 required)
+outline:  '#78716C'
 ```
 
 ### Dark Mode Palette
 
 ```ts
-// Backgrounds (layered — never pure black)
-background.default:  '#0e1015'   // Deep charcoal — base layer
-background.paper:    '#16181D'   // Slightly lighter — cards, drawers
-background.panel:    '#1E2028'   // Highest elevation — modals, popovers
+// Backgrounds (deep navy, layered, never pure black)
+background.default:  '#0B1120'   // Canvas
+background.paper:    '#151B2B'   // Cards, drawers
+background.panel:    '#1E2436'   // Highest elevation: modals, popovers
 
-// Text (4–5 contrast tiers)
-text.primary:    '#EDEDEF'   // Near-white — headings, body
-text.secondary:  '#8A8F98'   // Muted — captions, metadata
+// Text
+text.primary:    '#F5F5F4'   // Warm off-white, never pure white (17.3:1 on canvas)
+text.secondary:  '#D6D3D1'   // Muted (12.6:1)
+text.disabled:   '#57534E'   // Disabled only (exempt from AA)
 
-// Borders
-border:  'rgba(255, 255, 255, 0.08)'  // Subtle separators
-divider:  '#374151'  // Neutral 700 — never pure black dividers
+// Borders and dividers (decorative)
+border / divider:  'rgba(255, 255, 255, 0.08)'
+
+// Input and outline borders (UI parts: 3:1 required)
+outline:  '#A8A29E'
 ```
 
 ### Status Palette
 
-```ts
-error:    '#ED5F74'   // Errors, destructive actions
-warning:  '#F5A623'   // Warnings
-success:  '#34C759'   // Success states
-info:     '#5A60F5'   // Informational (same as primary)
-crisis:   '#F85149'   // Critical alerts — HR safety/emergency
-```
+Status colors are the `success`, `error`, `warning` and `info` roles above. `crisis` (`#F85149`) is a separate override for critical safety alerts and is not part of the contrast-checked roles; pair it with an icon and text. Never use color alone to convey status.
+
+### Contrast (enforced)
+
+`src/theme/tokens/colors.test.ts` checks WCAG 2.1 AA for every mode: body and secondary text on canvas, paper and panel (4.5:1); each role as text on canvas and paper, as a filled color with its `contrastText`, and on hover (4.5:1); the focus ring and input outline against canvas and paper (3:1); and that no surface, text or filled text is pure white or pure black. Change a color only together with that test.
 
 ### Golden Color Rules
 
 **Light Mode:**
-- Avoid pure white (`#FFFFFF`) as the dominant surface — use `#F5F5F7`
+- Never use pure white (`#FFFFFF`) for surfaces or text — canvas is `#F5F5F4`, paper `#FAFAF9`
 - Use 3–5 neutral steps between surfaces
 - Prefer space over borders to separate content
-- Text: near-black (`#111318`), not absolute black
+- Text: charcoal (`#1C1917`), not absolute black
 
 **Dark Mode:**
-- Avoid pure black (`#000000`) — use layered charcoals
+- Never use pure black (`#000000`) or pure white text — use the layered navy surfaces and `#F5F5F4` text
 - Maintain 4–5 surface tiers for depth
 - Keep accent saturation controlled — never neon in dark mode
-- Dividers: `Neutral 700` range, never solid black lines
+- Dividers: low-alpha white, never solid black lines
 
 ### Icon Tokens
 
@@ -241,7 +238,7 @@ icon-brand:     var(--mui-brand)               // Brand-colored elements
 ### Font Stack
 
 ```ts
-sans:  '"Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif'
+sans:  '"Inter", "Segoe UI", "Helvetica Neue", sans-serif'
 mono:  '"IBM Plex Mono", "Menlo", "Courier New", monospace'
 ```
 
@@ -250,29 +247,29 @@ mono:  '"IBM Plex Mono", "Menlo", "Courier New", monospace'
 | Variant | Size | Weight | Line Height | Tracking | Usage |
 |---|---|---|---|---|---|
 | `h1` | 2rem (32px) | 600 | 1.2 | `-0.02em` | Page headings — monumental form |
-| `h2` | 1.5rem (24px) | 600 | 1.3 | `-0.02em` | Section headings |
+| `h2` | 1.5rem (24px) | 600 | 1.3 | `-0.01em` | Section headings |
 | `h3` | 1.25rem (20px) | 600 | 1.4 | `-0.01em` | Subsection headings |
-| `h4` | 1.125rem (18px) | 600 | 1.4 | `0` | Card titles |
-| `h5` | 1rem (16px) | 600 | 1.5 | `0` | Small headings |
-| `h6` | 0.875rem (14px) | 600 | 1.5 | `0.02em` | Micro labels, uppercase |
+| `h4` | 1.125rem (18px) | 600 | 1.4 | default | Card titles |
+| `h5` | 1rem (16px) | 600 | 1.5 | default | Small headings |
+| `h6` | 0.875rem (14px) | 600 | 1.5 | `0.05em` | Micro labels, uppercase |
 | `body1` | 0.9375rem (15px) | 400 | 1.5 | `0` | Primary body — premium electron standard |
 | `body2` | 0.8125rem (13px) | 400 | 1.5 | `0` | Secondary text, dense info |
 | `body2Medium` | 0.8125rem (13px) | 500 | 1.5 | `0` | Emphasized body |
-| `button` | 0.875rem (14px) | 500 | 1.0 | `0` | Buttons — no transform |
-| `caption` | 0.75rem (12px) | 500 | 1.4 | `0.01em` | Labels, quiet context |
-| `captionBold` | 0.75rem (12px) | 600 | 1.4 | `0.01em` | Bold labels |
+| `button` | 0.875rem (14px) | 500 | default | `0` | Buttons — no transform |
+| `caption` | 0.75rem (12px) | 500 | 1.4 | default | Labels, quiet context |
+| `captionBold` | 0.75rem (12px) | 600 | 1.4 | default | Bold labels |
 | `overline` | 0.6875rem (11px) | 600 | 1.4 | `0.08em` | Section labels, uppercase |
 | `monoBody` | 0.8125rem (13px) | 400 | 1.5 | `0` | Code, IDs, technical data |
 | `monoCaption` | 0.75rem (12px) | 500 | 1.4 | `0` | Monospace captions |
-| `micro` | 0.625rem (10px) | 600 | 1.2 | `0.04em` | Uppercase badges only |
-| `splashTitle` | 0.875rem (14px) | 600 | 1.5 | `0.02em` | Display headers, wide tracking |
+| `micro` | 0.625rem (10px) | 600 | 1.2 | `0.05em` | Uppercase badges only |
+| `splashTitle` | 0.875rem (14px) | 600 | 1.5 | `0.1em` | Display headers, wide tracking |
 | `hero` | `clamp(2rem, 4vw, 3.5rem)` | 700 | 1.1 | `-0.03em` | Dashboard KPIs only |
 
 ### Typography Rules
 
 - Body text: always `body1` (15px) or `body2` (13px). Never smaller than `caption` (12px) in production UI
 - Headings: use semantic `<h1>–<h6>`, never `<div>` with font styling
-- Line length: cap prose at `65ch` for readability
+- Line length: cap prose at `65ch` for readability (`layout.measure`)
 - `hero` variant: reserved exclusively for top-level dashboard KPI metrics
 - All font sizes: use `rem`, never `px` — honor browser zoom
 - All fluid sizes: use `clamp()` — never static pixel font sizes
@@ -286,29 +283,31 @@ mono:  '"IBM Plex Mono", "Menlo", "Courier New", monospace'
 
 ### Spacing Scale
 
-Base unit: **8px** (MUI standard). All spacing must be multiples of 8px.
+Base unit: **4px**. One MUI spacing factor is 8px and layout rhythm moves in 8px steps. Every step is a multiple of 4px; every step from `md` upward is a multiple of 8px. Only `internal` (4px) and `sm` (12px) sit off the 8px rhythm: they are the half-steps allowed inside dense components. Use the `spacing.*` tokens, never raw px.
 
-| Token | CSS Variable | Value | Pixels | Usage |
-|---|---|---|---|---|
-| `spacing-0` | `--mui-spacing-0` | 0 | 0px | Reset |
-| `spacing-1` | `--mui-spacing-1` | 1× | 8px | Tight internal gaps |
-| `spacing-2` | `--mui-spacing-2` | 2× | 16px | Standard component padding |
-| `spacing-3` | `--mui-spacing-3` | 3× | 24px | Internal component sections |
-| `spacing-4` | `--mui-spacing-4` | 4× | 32px | Card padding, section gaps |
-| `spacing-5` | `--mui-spacing-5` | 5× | 40px | Page sections |
-| `spacing-6` | `--mui-spacing-6` | 6× | 48px | Section dividers |
-| `spacing-8` | `--mui-spacing-8` | 8× | 64px | Major layout sections |
-| `spacing-12` | `--mui-spacing-12` | 12× | 96px | Page-level separations |
+| Token | MUI factor | Pixels | Usage |
+|---|---|---|---|
+| `spacing.internal` | 0.5 | 4px | Tight gaps inside dense components |
+| `spacing.xs` | 1 | 8px | Tight internal gaps |
+| `spacing.sm` | 1.5 | 12px | Compact padding |
+| `spacing.md` | 2 | 16px | Standard component padding |
+| `spacing.lg` | 3 | 24px | Internal component sections |
+| `spacing.xl` | 4 | 32px | Card padding, section gaps |
+| `spacing.xxl` | 6 | 48px | Section dividers |
+| `spacing.section` | 8 | 64px | Major layout sections |
+| `spacing.page` | 12 | 96px | Page-level separations |
 
 ### Border Radius
 
+Use the `radius.*` tokens (px strings). Never pass a spacing token as `borderRadius`: a bare number in `sx.borderRadius` is multiplied by `theme.shape.borderRadius` (fixed at 4px).
+
 ```ts
-radius-sm:   4px    // Badges, chips, small buttons
-radius-md:   8px    // Buttons, inputs (default)
-radius-lg:   12px   // Cards
-radius-xl:   16px   // Panels, modals
-radius-2xl:  24px   // Hero cards, featured content
-radius-full: 9999px // Pills, avatars
+radius.xs:     4px    // Badges, chips, small inner boxes
+radius.sm:     8px    // Buttons, inputs (default)
+radius.md:     12px
+radius.lg:     16px   // Cards, panels
+radius.xl:     24px   // Hero cards, featured content
+radius.circle: 50%    // Avatars, dots
 ```
 
 ### Shadows (Light Mode — Dark Mode uses opacity reduction)
@@ -333,9 +332,10 @@ When the target platform permits glassmorphism, apply with deliberate constraint
 
 ### Layout Rules
 
-- Content max-width: `1280px` centered
-- Page gutters: `16px` mobile, `32px` md+, `48px` xl+
-- Section padding: `48px` minimum vertical
+- Content max-width: `1440px` centered (`layout.maxWidth`)
+- Page gutters: `16px` mobile, `32px` md+, `48px` xl+ (`layout.gutter`)
+- Section padding: `48px` minimum vertical (`layout.sectionGap`)
+- Readable text width: `65ch` (`layout.measure`)
 - Whitespace: structural element — use `spacing-6` (48px+) for section dividers
 
 ### Breakpoints
@@ -356,11 +356,11 @@ Design **mobile-first**: base styles target `< 600px`.
 
 | Surface | Light Mode | Dark Mode | MUI Mapping |
 |---|---|---|---|
-| Default BG | `#F5F5F7` | `#0e1015` | `palette.background.default` |
-| Paper/Card | `#FFFFFF` | `#16181D` | `palette.background.paper` |
-| Panel/Modal | `#FFFFFF` | `#1E2028` | Highest elevation |
-| AppBar | `#F5F5F7` | `#0e1015` | `MuiAppBar` overrides |
-| Navigation | `#FFFFFF` | `#16181D` | `MuiDrawer` overrides |
+| Default BG | `#F5F5F4` | `#0B1120` | `palette.background.default` |
+| Paper/Card | `#FAFAF9` | `#151B2B` | `palette.background.paper` |
+| Panel/Modal | `#FAFAF9` | `#1E2436` | Highest elevation |
+| AppBar | `#F5F5F4` | `#0B1120` | `MuiAppBar` overrides |
+| Navigation | `#FAFAF9` | `#151B2B` | `MuiDrawer` overrides |
 
 > **Critical**: Dark mode requires `backgroundImage: 'none'` on Paper and AppBar to prevent MUI's default elevation overlays from interfering with the custom palette.
 
@@ -397,12 +397,12 @@ ThemeProvider (wraps app)
 ```css
 :root {
   /* Light mode defaults */
-  --mui-bg-default: #F5F5F7;
-  --mui-bg-paper: #FFFFFF;
-  --mui-text-primary: #111318;
-  --mui-text-secondary: #687076;
-  --mui-divider: #E5E7EB;
-  --mui-primary-main: #5A60F5;
+  --mui-bg-default: #F5F5F4;
+  --mui-bg-paper: #FAFAF9;
+  --mui-text-primary: #1C1917;
+  --mui-text-secondary: #57534E;
+  --mui-divider: rgba(0, 0, 0, 0.08);
+  --mui-primary-main: #575BF0;
   --mui-radius-md: 8px;
   --mui-spacing-1: 8px;
   --mui-spacing-2: 16px;
@@ -410,11 +410,12 @@ ThemeProvider (wraps app)
 }
 
 [data-theme="dark"] {
-  --mui-bg-default: #0e1015;
-  --mui-bg-paper: #16181D;
-  --mui-text-primary: #EDEDEF;
-  --mui-text-secondary: #8A8F98;
-  --mui-divider: #374151;
+  --mui-bg-default: #0B1120;
+  --mui-bg-paper: #151B2B;
+  --mui-text-primary: #F5F5F4;
+  --mui-text-secondary: #D6D3D1;
+  --mui-divider: rgba(255, 255, 255, 0.08);
+  --mui-primary-main: #7678F3;
 }
 ```
 
@@ -435,10 +436,10 @@ ThemeProvider (wraps app)
 
 | Variant | Background | Text | Border | Use Case |
 |---|---|---|---|---|
-| `primary` | `#5A60F5` | white | none | Main CTA |
-| `secondary` | transparent | `#5A60F5` | `var(--mui-divider)` | Secondary actions |
+| `primary` | `primary.main` | `primary.contrastText` | none | Main CTA (one per section) |
+| `secondary` | transparent | `primary.main` | `var(--mui-divider)` | Secondary actions |
 | `ghost` | transparent | text primary | none | Tertiary, icon buttons |
-| `danger` | `#ED5F74` | white | none | Destructive actions |
+| `danger` | `error.main` | `error.contrastText` | none | Destructive actions |
 | `disabled` | neutral | neutral-300 | none | Unavailable state |
 
 - Height: `36px` (default), `32px` (sm), `44px` (lg touch target)
@@ -657,7 +658,7 @@ Confirmation flows prevent **accidental destructive or irreversible actions**.
 - Secondary action: always "Cancel" — ghost or secondary button
 
 **Destructive variant (delete/deactivate):**
-- Primary button: `danger` variant (`#ED5F74`) — never primary indigo
+- Primary button: `danger` variant (`error.main`) — never primary indigo
 - Backdrop: not dismissible on click — forces explicit Cancel or Confirm
 - Escape key: triggers Cancel
 
@@ -724,18 +725,19 @@ Filters allow users to **narrow a dataset by one or more criteria**.
 
 ### State Handler Pattern
 
-Use `AppStateHandler` from Astra for consistent state routing:
+Use `AsyncStateView` for consistent state routing. It reads a plain `{ status, data, error }` shape, so any state source can feed it:
 
 ```tsx
-<AppStateHandler
-  appState={state}
-  SuccessComponent={DataView}
-  emptyCondition={(data) => data.length === 0}
-  errorMessage="Failed to load data"
-/>
+<AsyncStateView
+  state={viewState}
+  isEmpty={(data) => data.length === 0}
+  errorTitle="Failed to load data"
+>
+  {(data) => <DataView data={data} />}
+</AsyncStateView>
 ```
 
-This component handles LOADING → ERROR → SUCCESS → EMPTY transitions automatically.
+This component handles the idle/loading → error → empty → ready transitions in one place.
 
 ### Z-Index Scale
 
@@ -1090,7 +1092,7 @@ Inject on elements for the Verification Project:
 
 ```css
 /* NEVER */
-color: #5A60F5;
+color: #575BF0;
 font-size: 14px;
 padding: 15px;
 width: 400px;
@@ -1264,7 +1266,7 @@ Apply before releasing any screen, component, or interface.
 
 ### Final Standard
 
-> If a screen feels visually effortless, it has likely achieved the Astra design quality standard.
+> If a screen feels visually effortless, it has likely achieved the Prati design quality standard.
 > 
 > Premium design is not about adding more. It is about removing everything unnecessary.
 
@@ -1363,9 +1365,9 @@ States covered:
 - `isSuccess + data` → renders `SuccessComponent`
 
 
-### Astra Components Quick Reference
+### Components Quick Reference
 
-| Astra Component | Import Path | When to Use |
+| Component | Import Path | When to Use |
 |----------------|-------------|-------------|
 | `StatusDot` | `@/common/components/atoms/StatusDot` | Status indicators |
 | `SeverityBadge` | `@/common/components/atoms/SeverityBadge` | Severity labels |
@@ -1378,7 +1380,7 @@ States covered:
 | `DataTable` | `@/common/components/organisms/DataTable` | Tabular data |
 | `FileViewerRouter` | `@/common/components/organisms/FileViewerRouter` | File previews |
 | `DrawerComponent` | `@/common/components/organisms/DrawerComponent` | Side panels |
-| `AppStateHandler` | `@/common/components/organisms/AppStateHandler` | State routing |
+| `AsyncStateView` | `@/common/components/organisms/AsyncStateView` | State routing |
 | `PageHeader` | `@/common/components/templates/PageHeader` | Page headings |
 | `SummaryPanel` | `@/common/components/templates/SummaryPanel` | Summary sections |
 | `HeroSection` | `@/common/components/templates/HeroSection` | Hero/landing |
@@ -1387,7 +1389,7 @@ States covered:
 
 ## 18. Huashu Design Enhancements
 
-Astra incorporates principles from Huashu Design to ensure mockups and implementations are **intentional, non-generic, and crafted**.
+Prati incorporates principles from Huashu Design to ensure mockups and implementations are **intentional, non-generic, and crafted**.
 
 ### Variant / Tweaks System
 
@@ -1454,7 +1456,6 @@ HTML mockups must remain stateless blueprints:
 
 | Document | Purpose |
 |---|---|
-| `docs/raw/design-system/brand/` | Brand identity and vision (BAVANS) |
 | `docs/raw/design-system/references/` | Design references and inspiration |
 | `docs/raw/design-system/rules/Core Design Rules.md` | The 10 core design rules |
 | `docs/raw/design-system/rules/Premium UI Patterns.md` | Component pattern library |
@@ -1472,8 +1473,7 @@ HTML mockups must remain stateless blueprints:
 | `docs/raw/design-system/mockups/navigation.md` | Navigation and appbar patterns |
 | `docs/raw/design-system/mockups/theme-and-localization.md` | Theme provider and i18n integration |
 | `docs/raw/design-system/mockups/workflow.md` | Mockup → implementation pipeline |
-| `docs/raw/design-system/logo/company_logo.svg` | Astra logo |
 
 ---
 
-*Last updated: May 2026 · Astra Design System*
+*Last updated: May 2026 · Prati Design System*

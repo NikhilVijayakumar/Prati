@@ -1,6 +1,6 @@
 import type { FC, ReactElement } from "react";
 import { Box, Typography, useTheme as useMuiTheme } from "@mui/material";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 import { SeverityBadge } from "../atoms/SeverityBadge";
 
 export interface SummaryListItemProps {
@@ -25,7 +25,7 @@ export const SummaryListItem: FC<SummaryListItemProps> = ({
         backgroundColor: muiTheme.palette.background.paper,
         border: 1,
         borderColor: "divider",
-        borderRadius: spacing.xs,
+        borderRadius: radius.xs,
         display: "flex",
         alignItems: "center",
         gap: spacing.md,
@@ -34,7 +34,7 @@ export const SummaryListItem: FC<SummaryListItemProps> = ({
       <Box
         sx={{
           background: muiTheme.palette.divider,
-          borderRadius: spacing.internal,
+          borderRadius: radius.xs,
           px: spacing.sm,
           py: spacing.internal,
         }}

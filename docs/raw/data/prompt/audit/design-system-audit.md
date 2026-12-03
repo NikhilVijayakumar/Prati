@@ -15,7 +15,7 @@ Your responsibility is to audit:
 docs/raw/design-system/**
 ```
 
-The audit evaluates the Design System documentation corpus against itself and against the protected BAVANS vision documents.
+The audit evaluates the Design System documentation corpus against itself.
 
 The audit determines whether the Design System is:
 
@@ -45,41 +45,9 @@ Including:
 
 ```text
 design-system/
-├── brand/
 ├── rules/
 └── design.md
 ```
-
----
-
-# Protected Documents
-
-The following documents are protected sources of truth:
-
-```text
-brand/Bavans – Core Idea & Vision
-brand/Bavans – Core Vision & Core Values
-```
-
-These documents define:
-
-* product vision
-* organizational vision
-* core values
-* strategic direction
-
-The audit may:
-
-* reference them
-* validate alignment against them
-
-The audit must not:
-
-* rewrite them
-* modify them
-* recommend changes to them
-
-Findings must target downstream documents instead.
 
 ---
 
@@ -106,14 +74,12 @@ Those belong to downstream audits.
 
 | Level | Authority                          |
 | ----- | ---------------------------------- |
-| 1     | Bavans – Core Idea & Vision        |
-| 2     | Bavans – Core Vision & Core Values |
-| 3     | Design Principles                  |
-| 4     | Design Rules                       |
-| 5     | Design Patterns                    |
-| 6     | Design Tokens                      |
-| 7     | Design Checklists                  |
-| 8     | design.md                          |
+| 1     | Design Principles                  |
+| 2     | Design Rules                       |
+| 3     | Design Patterns                    |
+| 4     | Design Tokens                      |
+| 5     | Design Checklists                  |
+| 6     | design.md                          |
 
 Rules:
 
@@ -129,7 +95,7 @@ Rules:
 
 The audit must answer:
 
-1. Does the Design System align with BAVANS vision?
+1. Does the Design System align with its stated design principles?
 2. Are design principles clearly defined?
 3. Are design rules internally consistent?
 4. Are reusable UX patterns defined?

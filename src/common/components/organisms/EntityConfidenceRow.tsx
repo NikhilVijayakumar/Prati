@@ -1,6 +1,6 @@
 import type { FC, ReactElement } from "react";
 import { Box, Typography, useTheme as useMuiTheme } from "@mui/material";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 
 const ID_COLUMN_WIDTH = 40;
 const STATUS_COLUMN_WIDTH = 150;
@@ -65,7 +65,7 @@ export const EntityConfidenceRow: FC<EntityConfidenceRowProps> = ({
           sx={{
             px: spacing.sm,
             py: spacing.internal,
-            borderRadius: spacing.internal,
+            borderRadius: radius.xs,
             backgroundColor: `${muiTheme.palette.primary.main}20`,
             color: muiTheme.palette.primary.main,
           }}

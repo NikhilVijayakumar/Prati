@@ -1,4 +1,4 @@
-# Astra — Design Quality Checklist
+# Prati — Design Quality Checklist
 
 This checklist should be applied to every screen, component, or interface before release.
 
@@ -214,7 +214,7 @@ Premium design often emerges through **careful removal**.
 
 # 15. Huashu Anti-AI-Slop Check
 
-Astra designs must be intentional, non-generic, and crafted. Before release, confirm:
+Prati designs must be intentional, non-generic, and crafted. Before release, confirm:
 
 • No decorative empty states — every element has a clear purpose
 • No MUI default theme overrides passing as finished design
@@ -239,7 +239,7 @@ Before shipping a design, confirm:
 • Interactions are intuitive
 • The interface feels calm and refined
 
-If a screen feels **visually effortless**, it has likely achieved the Astra quality standard.
+If a screen feels **visually effortless**, it has likely achieved the Prati quality standard.
 
 ---
 

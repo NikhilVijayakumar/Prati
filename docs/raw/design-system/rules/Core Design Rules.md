@@ -1,4 +1,4 @@
-# Astra — Core Design Rules
+# Prati — Core Design Rules
 
 > **Canonical source:** `design.md §1 — Brand Philosophy` is the single source of truth for these rules. This document provides the verbose format for deeper reading. If the two ever conflict, design.md §1 takes precedence.
 
@@ -6,7 +6,7 @@
 
 ## Rule 1 — Radical Simplicity
 
-Astra interfaces must remove anything that does not directly support clarity or function.
+Prati interfaces must remove anything that does not directly support clarity or function.
 
 Every element should have a clear purpose.
 
@@ -226,9 +226,9 @@ Restraint creates timeless design.
 
 ---
 
-# Astra Design Philosophy (Summary)
+# Prati Design Philosophy (Summary)
 
-The Astra visual identity is defined by three core qualities:
+The Prati visual identity is defined by three core qualities:
 
 **Precision**
 Design feels engineered and intentional.

@@ -1,7 +1,7 @@
-# Astra — Premium UI Patterns
+# Prati — Premium UI Patterns
 
 Premium interfaces are defined by **clarity, hierarchy, and restraint**.
-Astra UI patterns ensure that every screen communicates information **efficiently and elegantly**.
+Prati UI patterns ensure that every screen communicates information **efficiently and elegantly**.
 
 These patterns should guide the design of dashboards, tools, and product interfaces.
 
@@ -252,7 +252,7 @@ Feedback should be helpful, not distracting.
 
 # Premium UI Pattern Philosophy
 
-Astra interface patterns are defined by:
+Prati interface patterns are defined by:
 
 **Clarity**
 Information should be immediately understandable.

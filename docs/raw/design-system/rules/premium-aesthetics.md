@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Astra design system is designed to create **award-winning, museum-quality interfaces**. To achieve this, we do not rely on generic out-of-the-box defaults. Instead, we adhere to a sophisticated design philosophy that emphasizes clarity, depth, and precision.
+The Prati design system is designed to create **award-winning, museum-quality interfaces**. To achieve this, we do not rely on generic out-of-the-box defaults. Instead, we adhere to a sophisticated design philosophy that emphasizes clarity, depth, and precision.
 
 All aesthetic generation—from Phase 4 HTML structure to Phase 5 theme patching—must strictly align with the parameters defined in `config/brand-identity.yaml` and the principles established here.
 
@@ -13,7 +13,7 @@ All aesthetic generation—from Phase 4 HTML structure to Phase 5 theme patching
 
 ## 1. Design Philosophies
 
-Astra draws inspiration from advanced visual movements. While the specific movement may adapt to the project, the underlying quality constraint remains universal.
+Prati draws inspiration from advanced visual movements. While the specific movement may adapt to the project, the underlying quality constraint remains universal.
 
 ### Geometric Silence
 **Core Concept:** Pure order and restraint.

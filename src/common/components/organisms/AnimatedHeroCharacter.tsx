@@ -29,22 +29,10 @@ export const AnimatedHeroCharacter = ({ char, title, subtitle, mouseX, mouseY, i
     const springX = useSpring(x, { stiffness: 150, damping: 15 });
     const springY = useSpring(y, { stiffness: 150, damping: 15 });
 
-    // Respect prefers-reduced-motion: freeze parallax and disable animations
+    // Motion answers the user (pointer parallax, hover); nothing loops on its own. Reduced motion freezes it entirely.
     const motionStyle = prefersReducedMotion
         ? { zIndex, display: 'inline-block', cursor: 'pointer', position: 'relative' as const }
         : { zIndex, display: 'inline-block', cursor: 'pointer', position: 'relative' as const, x: springX, y: springY };
-
-    const floatAnimation = prefersReducedMotion
-        ? undefined
-        : { y: [0, -15, 0], opacity: [1, 0.8, 1] };
-
-    const floatTransition = prefersReducedMotion
-        ? undefined
-        : {
-            y: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 },
-            opacity: { duration: 3, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 },
-            default: { duration: 0.2 }
-        };
 
     const hoverVariants = prefersReducedMotion
         ? { idle: { scale: 1, opacity: 1 }, hover: { scale: 1, opacity: 1 } }
@@ -59,8 +47,6 @@ export const AnimatedHeroCharacter = ({ char, title, subtitle, mouseX, mouseY, i
         >
             <Box
                 component={motion.h1}
-                animate={floatAnimation}
-                transition={floatTransition}
                 variants={hoverVariants}
                 sx={{
                     ...theme.typography.h1,

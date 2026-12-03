@@ -1,306 +1,70 @@
-# LLM Documentation Core
+# Documentation Core
 
-# START HERE
+Start here. This file explains how Prati's documentation is organized, which source wins when they disagree, and how to keep them in step. Agents and contributors read it before touching other documentation. Project rules for agents are in [AGENTS.md](../AGENTS.md).
 
-This document defines how to understand, use, and maintain the documentation system for this project.
+## Layers and authority
 
-All agents must read this file before interacting with any other documentation.
+From most to least authoritative:
 
----
+1. **Implementation** (`src/`) and its tests describe what the library does today.
+2. **OpenSpec changes** (`openspec/`) describe intended behavior of a change: proposal, delta specs, UI contract, design and tasks. Archived changes are history.
+3. **Requirement packages** (`docs/requirements/`) hold requirement IDs, scenarios and open decisions; `raw-coverage.md` records which raw documents are covered by knowledge.
+4. **Knowledge** (`knowledge/`, Open Knowledge Format) holds short, independent concepts. Concepts are drafts with revision-pinned sources; they record documented intent, not proof of implementation.
+5. **Raw documents** (`docs/raw/`) are historical source material: the design guide, rules, feature and architecture notes, audit prompts and templates. They explain intent and conventions but can be out of date.
 
-## Purpose
+When layers disagree, trust the one higher in the list, flag the mismatch, and record it as an open decision or fix the lower document. Do not silently reconcile.
 
-This system is a structured, LLM-friendly knowledge base.
+## Reading order
 
-It separates:
+1. `README.md`: what Prati is and how to use it.
+2. This file.
+3. `knowledge/index.md`: search existing concepts first.
+4. `docs/requirements/README.md` and the relevant requirement package.
+5. `openspec/` for the change you are working on, and `openspec/schemas/frontend/schema.yaml` for the workflow.
+6. `docs/raw/` for deeper background (`docs/raw/design-system/design.md` is the design guide).
 
-* **Project context** → defined in `README.md`
-* **Source knowledge** → stored in `docs/raw/`
-* **Derived knowledge** → maintained in `docs/wiki/`
-
-The goal is to create a consistent, evolving knowledge layer that improves over time.
-
----
-
-## Project Context
-
-* `README.md` defines the project’s purpose, goals, and constraints
-* This file (`docs/core.md`) defines system rules and behavior
-
-### Recommended reading order
-
-1. `README.md` → understand the project
-2. `docs/core.md` → understand system rules
-3. `docs/wiki/index.md` → explore existing knowledge
-4. `docs/raw/` → deep dive into source material
-
----
-
-## Folder Structure
+## Folder structure
 
 ```
+README.md            project purpose and usage
+CHANGELOG.md         release notes
+AGENTS.md            instructions for agents
 docs/
-  core.md
-
-  raw/
-    architecture/
-    feature/
-    data/
-
-  wiki/
-    index.md
-    log.md
+  core.md            this file
+  index.md           AI-oriented overview and navigation
+  requirements/      requirement packages, mapping, raw coverage
+  raw/               historical source material
+  releasing.md, packaging.md   release process
+knowledge/           OKF concepts, profile, index and log
+openspec/            changes (proposal, specs, ui-spec, design, tasks) and schema
+src/                 the library
 ```
 
----
+## Changing behavior
 
-## Source of Truth
+Use the frontend OpenSpec lifecycle: proposal, delta specs, UI contract, design, tasks, implementation, verification. Search knowledge first, reference the relevant concepts and requirement IDs, and explain which UI sections do not apply to a non-visual change. Existing knowledge and requirements are drafts until reviewed; distinguish documented intent from verified behavior and never present Gherkin prose as an executed test.
 
-* `docs/raw/` is the authoritative source of information
-* `docs/wiki/` is derived and may be incomplete or outdated
+## Keeping documents in step
 
-### Rule
+- **Knowledge:** add or update a concept in `knowledge/concepts/` (or the matching folder), list it in its folder `index.md`, append a dated entry to `knowledge/log.md`, then run `python scripts/verify_knowledge.py`. Concepts link only inside the bundle or to external URLs; they never depend on requirements, changes or code.
+- **Raw coverage:** after adding or removing tracked files under `docs/raw/`, or changing concept sources, run `python scripts/knowledge_coverage.py` (and `--check` to verify).
+- **OpenSpec:** run `openspec validate <change>` for every change you touch.
+- **Citations:** a factual claim names its source file; if sources disagree, say so; if a claim has no source, mark it "needs verification".
 
-If there is any conflict:
-→ ALWAYS trust `docs/raw/`
+## Verification before a release
 
-Agents must never treat wiki content as authoritative over raw documents.
+`npm run lint`, `npm test -- --run`, `npm run build`, `npm pack --dry-run`, `python scripts/verify_knowledge.py`, `python scripts/knowledge_coverage.py --check` and `openspec validate` for each change. Report failures and skipped checks honestly. Release steps are in [releasing.md](releasing.md).
 
----
+## Answering questions and auditing
 
-## Raw Document Types
-
-The `docs/raw/` folder may contain:
-
-* **architecture/** → system design, components, data flow
-* **feature/** → feature specifications and behavior
-* **data/** → example inputs, outputs, or datasets
-
-All of these are valid inputs for building and updating the wiki.
-
----
-
-## Wiki Role
-
-The wiki (`docs/wiki/`) is:
-
-* a structured knowledge layer
-* a summary and synthesis of raw documents
-* an interconnected system of concepts
-
-The wiki is NOT:
-
-* a source of truth
-* a place for unsupported assumptions
-
-It can be regenerated if needed.
-
----
-
-## Update Strategy
-
-Always use the smallest possible scope when updating the wiki:
-
-### 1. Ingest (smallest scope)
-
-Used for new or single files.
-
-Example:
-
-```
-ingest docs/raw/feature/auth/login.md
-```
-
----
-
-### 2. Feature Update (default)
-
-Used when changes affect a feature or related components.
-
-Example:
-
-```
-refresh feature auth
-```
-
-This should be the most common operation.
-
----
-
-### 3. Full Refresh (rare)
-
-Used only when:
-
-* onboarding an existing project
-* wiki is missing or heavily outdated
-
-Example:
-
-```
-refresh wiki from raw
-```
-
-### Rules for full refresh:
-
-* Do not rewrite correct content unnecessarily
-* Preserve useful structure when possible
-* Focus on missing or outdated areas
-
----
-
-## Ingest Workflow
-
-When ingesting a new source:
-
-1. Read the full source document
-2. Identify key concepts and entities
-3. Discuss key takeaways with the user before writing
-4. Create or update relevant wiki pages
-5. Link related concepts using [[wiki-links]]
-6. Update `wiki/index.md`
-7. Append changes to `wiki/log.md`
-
-Do not modify the wiki without user confirmation.
-
----
-
-## Page Format
-
-Wiki pages must follow the template:
-`docs\raw\data\template\page.md`
-
----
-
-## Citation Rules
-
-* Every factual claim must reference a source file
-* Use format: (source: filename)
-* If sources disagree, note the contradiction
-* If a claim lacks a source, mark it as "needs verification"
-
----
-
-## Question Answering
-
-When answering questions:
-
-1. Read `wiki/index.md`
-2. Identify relevant pages
-3. Synthesize information
-4. Cite wiki pages in the response
-5. If not found, state clearly
-
-If the answer is valuable:
-→ Offer to save it as a wiki page
-
----
-
-## Lint / Audit
-
-When auditing the wiki:
-
-* Find contradictions between pages
-* Detect orphan pages (no inbound links)
-* Identify missing concept pages
-* Flag outdated information
-* Check formatting compliance
-
-Return findings with suggested fixes.
-
----
-
-## Staleness
-
-When `docs/raw/` changes:
-
-* Related wiki pages may become outdated
-* Agents must not assume wiki is current
-
-Updates must be triggered via:
-
-* ingest
-* feature refresh
-* or full refresh
-
----
-
-## Implementation Validation
-
-Source code (`src/`) represents the implemented system.
-
-During validation or refresh:
-- Compare implementation against documentation
-- Detect undocumented behavior
-- Detect outdated or incorrect documentation
-- Identify features present in code but missing from docs
-
-Do not assume documentation matches implementation.
-
----
-
-## Logging
-
-Every wiki update must:
-
-* Update `docs/wiki/index.md`
-* Append to `docs/wiki/log.md` with:
-
-  * date
-  * action type (ingest / update / refresh)
-  * affected pages
-
----
-
-## Validation
-
-Validation checks alignment without modifying the wiki.
-
-When validating:
-- Identify missing updates
-- Detect contradictions
-- Flag outdated content
-- Implementation has higher authority than outdated wiki content.
-
-If implementation and wiki differ:
-- Flag the mismatch
-- Do not silently reconcile
-
-Do NOT modify any files during validation.
-
-Return results as:
-
-1. Mismatch: [description]
-   - Wiki: ...
-   - Raw: ...
-   - Suggested fix: ...
-
-2. Missing coverage:
-   - Concept/page not represented in wiki
-
-3. Outdated content:
-   - Page affected
-
----
+- Answer from the highest layer that covers the question, cite the files, and say clearly when nothing covers it.
+- When auditing documents, look for contradictions, orphan concepts (no inbound link), missing concepts for implemented components, outdated numbers (versions, component counts, token values) and references to things that no longer exist. Return findings with suggested fixes; do not edit during an audit unless asked.
+- Compare documentation with `src/` during validation: undocumented behavior, outdated claims and features present in code but absent from docs are all findings.
 
 ## Rules
 
-* Never modify anything in `docs/raw/`
-* Always prefer raw over wiki
-* Use clear, simple language
-* Do not invent facts
-* Do not silently resolve conflicts
-* Ask the user when uncertain
-* Keep page names lowercase with hyphens
-* Validation should be performed before major decisions or transitions. Do not assume the wiki is correct without validation.
-
----
-
-## Guiding Principle
-
-This system is a living knowledge base.
-
-* Raw documents store truth
-* Wiki organizes understanding
-* Agents maintain consistency
-
-The goal is not just documentation, but **compounding knowledge over time**.
+- Do not modify `docs/raw/` to rewrite history; correct a raw document only to fix a factual error, a broken reference or a name that no longer applies, and say so in the commit.
+- Do not invent facts or contracts.
+- Ask when uncertain; do not resolve conflicts silently.
+- Keep file names lowercase with hyphens for new knowledge pages.
+- Preserve unrelated working-tree changes.

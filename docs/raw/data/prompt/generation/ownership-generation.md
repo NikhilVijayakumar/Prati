@@ -337,8 +337,8 @@ Examples:
 
 | Concern            | Context Source | Scope    | Relevant Areas                     |
 | ------------------ | -------------- | -------- | ---------------------------------- |
-| MVVM               | Astra          | Specific | Architecture                       |
-| Repository Pattern | Astra          | Specific | Architecture                       |
+| MVVM               | External architecture library | Specific | Architecture                       |
+| Repository Pattern | External architecture library | Specific | Architecture                       |
 | Components         | Prati          | Full     | —                                  |
 | Theme System       | Prati          | Full     | —                                  |
 | Runtime Platform   | Prana          | Specific | Architecture, Runtime, Governance  |
@@ -466,7 +466,7 @@ Examples:
 
 ```text
 New MVVM pattern
-    → Astra
+    → External architecture library
 
 New Component
     → Prati
@@ -518,7 +518,7 @@ Examples:
 
 | Claim                 | Evidence                  |
 | --------------------- | ------------------------- |
-| Astra owns MVVM       | external-context/astra.md |
+| An external architecture library owns MVVM | external-context/<library>.md |
 | Prati owns Components | ownership evidence        |
 
 Nothing may be asserted without evidence.

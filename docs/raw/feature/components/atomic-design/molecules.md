@@ -18,7 +18,7 @@ Molecules are self-contained components composed of 2+ atoms. They represent sin
 - **Reusable:** Used across multiple organisms
 - **Presentational or light state:** Props-driven or minimal local state
 
-## Molecule Components in Astra
+## Molecule Components in Prati
 
 | Component         | Purpose                             | Composition               |
 | ----------------- | ----------------------------------- | ------------------------- |

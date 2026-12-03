@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { motion } from "framer-motion";
 import { useTheme, Paper, Typography, Box, Chip } from "@mui/material";
 import { alpha } from '@mui/material/styles';
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 import { fonts } from "../../../theme/tokens/typography";
 
 interface TimelineNodeProps {
@@ -101,7 +101,7 @@ export const TimelineNode = ({
                 ? `4px solid ${theme.palette.secondary.main}`
                 : "none",
             },
-            borderRadius: spacing.internal,
+            borderRadius: radius.xs,
             position: "relative",
             transition: "transform 0.3s ease",
             "&:hover": {

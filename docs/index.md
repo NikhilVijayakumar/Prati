@@ -26,14 +26,14 @@
 | Key | Value |
 |-----|-------|
 | Name | prati |
-| Version | 0.1.0 |
+| Version | 1.0.0 |
 | Type | React Design System + Component Library |
 | Build | Vite (ESM + UMD) |
-| Used By | astra (re-exports prati) |
+| Peers | React 19, Material UI 7, Emotion |
 
 ## High-Level Vision
 
-Prati is the UI layer of the Astra ecosystem. It owns 47 React components organized by Atomic Design, Material UI 7 theming with BAVANS design tokens, and localization infrastructure (`LanguageContext`, `useLanguage`, `LanguageSelector`). The architecture layer ([Astra](https://github.com/NikhilVijayakumar/astra)) depends on Prati and provides state management, API patterns, and `LanguageProvider`.
+Prati is a standalone React design system and component library. It owns 89 React components organized by Atomic Design, Material UI 7 theming with design tokens, and localization infrastructure (`LanguageContext`, `LanguageProvider`, `useLanguage`, `LanguageSelector`). It depends on no state-management or architecture library: components are stateless and take data and callbacks as props, so an application connects whatever state source it uses.
 
 ## Dependency Stack
 
@@ -71,9 +71,9 @@ src/
 │       ├── themeData.ts            ← ThemeProviderProps type
 │       └── index.ts
 └── theme/
-    ├── appTheme.ts                 ← lightTheme, darkTheme, createAstraTheme
+    ├── appTheme.ts                 ← lightTheme, darkTheme, createPratiTheme
     ├── tokens/
-    │   ├── colors.ts               ← BAVANS color palette
+    │   ├── colors.ts               ← color palette
     │   ├── spacing.ts              ← 4px base spacing scale
     │   └── typography.ts           ← Inter + IBM Plex Mono type system
     └── index.ts
@@ -82,25 +82,27 @@ src/
 ## Feature Details
 
 ### Design Tokens (src/theme/tokens/)
-- **Colors:** Soft indigo primary (`#5A60F5`), Linear-style dark BG (`#0e1015`), semantic status
+- **Colors:** Indigo primary (`#575BF0` light / `#7678F3` dark), warm stone light and deep navy dark (`#0B1120`) surfaces, gold accent role, semantic status; contrast enforced by `colors.test.ts`
 - **Spacing:** Base 4px — `spacing.xs=1`, `spacing.md=2`, `spacing.lg=3` etc. (MUI 8px multiplier)
-- **Typography:** 8 standard + 8 custom variants (`monoBody`, `monoCaption`, `body2Medium`, `splashTitle`, `micro`, ...)
+- **Typography:** the standard MUI variants plus 9 custom ones (`monoBody`, `monoCaption`, `body2Medium`, `body2Bold`, `captionBold`, `micro`, `splashTitle`, `splashSubtitle`, `hero`) and a restyled `overline`
 
 ### Theming (src/common/theme/, src/theme/)
-- **Key:** `ThemeProvider`, `ThemeToggle`, `useTheme`, `lightTheme`, `darkTheme`, `createAstraTheme`
+- **Key:** `ThemeProvider`, `ThemeToggle`, `useTheme`, `lightTheme`, `darkTheme`, `createPratiTheme`
 - **Usage:** Wrap app with `<ThemeProvider lightTheme={...} darkTheme={...}>`
-- **Custom themes:** Use `createAstraTheme(lightOverrides, darkOverrides)` to merge with BAVANS tokens
+- **Custom themes:** Use `createPratiTheme(lightOverrides, darkOverrides)` to merge with the default tokens
 
 ### Localization (src/common/localization/)
 - **Key:** `LanguageContext`, `useLanguage()`, `LanguageSelector`
 - **Usage:** `useLanguage()` → `{ literal, currentLanguage, setCurrentLanguage, availableLanguages }`
-- **Provider:** Supplied by Astra's `LanguageProvider` — Prati owns context + consumer side only
+- **Provider:** `LanguageProvider` (or `PratiProviders`, which composes the theme and language providers in the required order)
 
 ### Component Library (src/common/components/)
-- **Atoms (5):** `StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`
-- **Molecules (6):** `Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`
-- **Organisms (32):** `DataTable`, `FileTree`, `TerminalViewer`, `DrawerComponent`, `ToolbarComponent`, `FormLayout`, and 26 more
-- **Templates (3):** `PageHeader`, `SummaryPanel`, `HeroSection`
+- **Atoms (7):** `StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`, `StatusMessage`, `LockedChip`
+- **Molecules (20):** `Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`, `ConfirmDialog`, `FormDialog`, `CopyBox`, `AgentSelect`, and 10 more
+- **Organisms (58):** `DataTable`, `FileTree`, `TerminalViewer`, `DrawerComponent`, `ToolbarComponent`, `FormLayout`, `EntityCrudScreen`, `PtyTerminal`, `StatusStepper`, `FilterBar`, and 48 more
+- **Templates (4):** `PageHeader`, `SummaryPanel`, `HeroSection`, `AppShell`
+
+The full catalog is in `README.md`; the names above are examples, not the complete list.
 
 ## Concept Mapping
 
@@ -122,7 +124,7 @@ src/
 
 ### Localization Consumer Flow
 ```
-(Astra's LanguageProvider wraps app) → LanguageContext populated → useLanguage() → literal['key'] → UI text
+(LanguageProvider wraps app) → LanguageContext populated → useLanguage() → literal['key'] → UI text
 ```
 
 ### Component Creation
@@ -145,7 +147,6 @@ npm run build → Vite + vite-plugin-dts → dist/prati.es.js (externalizes reac
 - `docs/raw/design-system/rules/Premium UI Patterns.md`
 - `docs/raw/design-system/rules/theme.md`
 - `docs/raw/design-system/rules/atomic-rules.md`
-- `docs/raw/design-system/brand/` — BAVANS brand identity
 
 ### Components
 - `docs/raw/feature/components/atomic-design/` — tier definitions
@@ -178,7 +179,7 @@ npm run build → Vite + vite-plugin-dts → dist/prati.es.js (externalizes reac
 - All components stateless — data via props only
 - Use `useLanguage()` — never hardcode UI strings in components
 - Follow Atomic Design methodology — atoms have no internal dependencies on other components
-- `LanguageSelector` and `useLanguage` require a `LanguageProvider` ancestor (provided by Astra or consumer)
+- `LanguageSelector` and `useLanguage` require a `LanguageProvider` ancestor
 
 ## API Surface
 
@@ -186,5 +187,4 @@ See: `src/lib.ts`
 
 ## Maintenance
 
-- Version: 0.1.0
-- Consumed by: astra (`file:../Prati` locally)
+- Version: 1.0.0

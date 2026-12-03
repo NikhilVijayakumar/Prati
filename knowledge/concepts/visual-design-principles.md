@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: "Visual Design Principles"
-description: "Astra design guidance emphasizes clarity, precision and restraint."
+description: "Prati design guidance emphasizes clarity, precision and restraint."
 status: draft
 generated: { by: openai/codex, at: 2026-10-30T00:00:00Z }
 sources:
@@ -19,4 +19,4 @@ sources:
 
 The design guidance describes a calm visual language built on simplicity, consistent alignment, typography-led hierarchy, limited accent color, generous whitespace and subtle depth. Motion should communicate state or guide attention. Reusable patterns should behave consistently and visual detail should support readability.
 
-This is documented design intent, not evidence that every Prati component meets it. Astra and BAVANS are named in the source material; brand-specific direction should not automatically become a universal component-library contract.
+This is documented design intent, not evidence that every Prati component meets it.

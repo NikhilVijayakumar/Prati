@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Typography, useTheme, Tooltip } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Play } from 'lucide-react';
+import { radius } from "../../../theme/tokens/spacing";
 
 interface ProfileRevealCardProps {
     name: string;
@@ -27,7 +28,7 @@ export const ProfileRevealCard: React.FC<ProfileRevealCardProps> = ({ name, name
                 position: 'relative',
                 width: '100%',
                 aspectRatio: '2/3',
-                borderRadius: theme.spacing(2),
+                borderRadius: radius.lg,
                 overflow: 'hidden',
                 cursor: 'pointer',
                 backgroundColor: theme.palette.background.paper, 

@@ -1,11 +1,11 @@
-# 🎨 Astra: Theme Logic & Visual Contract
+# 🎨 Prati: Theme Logic & Visual Contract
 
 > **Version:** 1.0.0
 > **Status:** Mandatory Enforcement for Antigravity Agent Synthesis
 
 ## 1. The Multi-Mode Strategy
 
-Astra mockups must support a **single-source, dual-output** theme model. The Agent uses semantic tokens, and the CSS foundations handle the value shifts.
+Prati mockups must support a **single-source, dual-output** theme model. The Agent uses semantic tokens, and the CSS foundations handle the value shifts.
 
 * **Mode Switcher:** The `master.html` template provides a toggle that flips the `[data-theme]` attribute on the `<body>`.
 * **Variable Inheritance:** All component styles must inherit from `var(--mui-...)`. Hardcoded Hex, RGB, or HSL values are strictly prohibited.
@@ -18,10 +18,10 @@ Following the MUI `surfaceOverrides`, the Agent must treat different layers of t
 
 | Surface Type | Light Mode Value | Dark Mode Value | MUI Mapping |
 | --- | --- | --- | --- |
-| **Default BG** | `palette.background.default` (`#F5F5F7`) | `palette.background.default` (`#0e1015`) | `palette.background.default` |
-| **Paper/Card** | `palette.background.paper` (`#FFFFFF`) | `palette.background.paper` (`#16181D`) | `palette.background.paper` |
-| **AppBar** | `palette.background.default` (`#F5F5F7`) | `palette.background.default` (`#0e1015`) | `MuiAppBar` Overrides |
-| **Navigation** | `palette.background.paper` (`#FFFFFF`) | `palette.background.paper` (`#16181D`) | `MuiDrawer` Overrides |
+| **Default BG** | `palette.background.default` (`#F5F5F4`) | `palette.background.default` (`#0B1120`) | `palette.background.default` |
+| **Paper/Card** | `palette.background.paper` (`#FAFAF9`) | `palette.background.paper` (`#151B2B`) | `palette.background.paper` |
+| **AppBar** | `palette.background.default` (`#F5F5F4`) | `palette.background.default` (`#0B1120`) | `MuiAppBar` Overrides |
+| **Navigation** | `palette.background.paper` (`#FAFAF9`) | `palette.background.paper` (`#151B2B`) | `MuiDrawer` Overrides |
 
 > **Note:** In Dark Mode, `backgroundImage: 'none'` is mandatory for Paper and AppBar to prevent MUI's default elevation overlays from interfering with your custom palette.
 

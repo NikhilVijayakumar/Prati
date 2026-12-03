@@ -18,7 +18,7 @@ Templates define the structure and composition rules for page-level layouts. The
 - **Reusable layouts:** Multiple pages share the same template
 - **Content slots:** Accept content via composition (children)
 
-## Template Components in Astra
+## Template Components in Prati
 
 | Component      | Purpose                 | Layout Pattern   |
 | -------------- | ----------------------- | ---------------- |

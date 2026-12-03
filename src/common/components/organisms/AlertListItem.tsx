@@ -1,6 +1,6 @@
 import type { FC, ReactElement } from "react";
 import { Box, Typography, useTheme as useMuiTheme } from "@mui/material";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 import { SeverityBadge } from "../atoms/SeverityBadge";
 import { StatusDot } from "../atoms/StatusDot";
 
@@ -37,7 +37,7 @@ export const AlertListItem: FC<AlertListItemProps> = ({
           : muiTheme.palette.background.paper,
         border: 1,
         borderColor: read ? "transparent" : "divider",
-        borderRadius: spacing.xs,
+        borderRadius: radius.xs,
         opacity: read ? 0.7 : 1,
         transition: muiTheme.transitions.create("all", {
           duration: muiTheme.transitions.duration.shorter,

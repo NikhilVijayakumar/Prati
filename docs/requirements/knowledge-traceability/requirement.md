@@ -31,8 +31,7 @@ Given conflicting documentation and implementation, when requirements are mapped
 
 ## Open decisions
 
-- Whether BAVANS-specific guidance applies to Prati consumers.
-- The intended spacing rule and LoadingState width contract.
+- The LoadingState width contract. (The spacing rule was decided on 2026-12-03: 4px base unit, 8px rhythm; see OpenSpec change `fe-spacing-policy-and-brand-removal`.)
 - Whether earlier behavior is approved as a baseline when documentation and implementation differ.
 
 Do not archive the migration as complete while in-scope sources, requirements or verification remain unclassified.

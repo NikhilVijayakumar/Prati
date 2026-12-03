@@ -1,4 +1,4 @@
-# ♿ Astra: Accessibility & Inclusive Design Standards
+# ♿ Prati: Accessibility & Inclusive Design Standards
 
 > **Version:** 1.0.0
 > **Status:** Mandatory Enforcement for Antigravity Agent Synthesis
