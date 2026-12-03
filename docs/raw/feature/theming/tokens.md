@@ -26,31 +26,34 @@ Base unit: 8px (MUI standard)
 
 | Token | Value |
 |-------|-------|
-| Primary | `#5A60F5` |
-| Secondary | `#8a8f98` |
+| Primary | `#575BF0` light / `#7678F3` dark |
+| Secondary | `#04788C` light / `#06B6D4` dark |
+| Tertiary (gold accent) | `#996206` light / `#F59E0B` dark |
 
 ### Background
 
 | Mode | Base | Paper | Panel |
 |------|------|-------|-------|
-| Light | `#F5F5F7` | `#FFFFFF` | — |
-| Dark | `#0e1015` | `#16181D` | `#1E2028` |
+| Light | `#F5F5F4` | `#FAFAF9` | — |
+| Dark | `#0B1120` | `#151B2B` | `#1E2436` |
 
 ### Text
 
 | Mode | Primary | Secondary |
 |------|---------|-----------|
-| Light | `#111318` | `#687076` |
-| Dark | `#EDEDEF` | `#8A8F98` |
+| Light | `#1C1917` | `#57534E` |
+| Dark | `#F5F5F4` | `#D6D3D1` |
 
 ### Status
 
 | Severity | Value |
 |----------|-------|
-| Error | `#ED5F74` |
-| Warning | `#F5A623` |
-| Success | `#34C759` |
-| Info | `#5A60F5` |
+| Severity | Light | Dark |
+|----------|-------|------|
+| Error | `#D82323` | `#E35454` |
+| Warning | `#BE480A` | `#EA580C` |
+| Success | `#117F3A` | `#16A34A` |
+| Info | `#0275B0` | `#028CD4` |
 
 ## Typography
 

@@ -1,6 +1,6 @@
 import { type FC, type ReactElement, type ReactNode, useState, useEffect } from "react";
 import { Box, Typography, Button } from "@mui/material";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { spacing } from "../../../theme/tokens/spacing";
 
 export type AnimationVariant =
@@ -61,11 +61,16 @@ const TypewriterHeadline: FC<{ text: string; duration: number; delay: number }> 
   duration,
   delay,
 }) => {
-  const [displayedText, setDisplayedText] = useState("");
+  const reduceMotion = useReducedMotion();
+  const [displayedText, setDisplayedText] = useState(reduceMotion ? text : "");
   const charCount = text.length;
   const charDuration = duration / charCount;
 
   useEffect(() => {
+    if (reduceMotion) {
+      setDisplayedText(text);
+      return undefined;
+    }
     let currentIndex = 0;
     const timeout = setTimeout(() => {
       const interval = setInterval(() => {
@@ -79,7 +84,10 @@ const TypewriterHeadline: FC<{ text: string; duration: number; delay: number }> 
     }, delay);
 
     return () => clearTimeout(timeout);
-  }, [text, charCount, charDuration, delay]);
+  }, [text, charCount, charDuration, delay, reduceMotion]);
+
+  // The caret exists only while typing: motion stops when the text is complete.
+  const typing = !reduceMotion && displayedText.length < charCount;
 
   return (
     <Typography
@@ -89,12 +97,15 @@ const TypewriterHeadline: FC<{ text: string; duration: number; delay: number }> 
       sx={{ letterSpacing: "-0.02em", lineHeight: 1.2 }}
     >
       {displayedText}
-      <motion.span
-        animate={{ opacity: [0, 1, 0] }}
-        transition={{ duration: 0.8, repeat: Infinity }}
-      >
-        |
-      </motion.span>
+      {typing && (
+        <motion.span
+          aria-hidden="true"
+          animate={{ opacity: [0, 1, 0] }}
+          transition={{ duration: 0.8, repeat: Infinity }}
+        >
+          |
+        </motion.span>
+      )}
     </Typography>
   );
 };

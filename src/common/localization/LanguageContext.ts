@@ -4,6 +4,8 @@ import { createContext, useContext } from 'react';
 export type LanguageDefinition = {
   code: string;
   label: string;
+  /** Optional heading to group languages under in the selector (for example a region). */
+  group?: string;
 };
 
 export type LanguageContextValue = {

@@ -45,7 +45,7 @@ const appLightTheme = createTheme({
 ```
 Raw values in src/theme/tokens/colors.ts (hex strings)
        ↓
-Exported as typed constants: export const colors = { primary: '#5A60F5' }
+Exported as typed constants: export const colors = { modes: { light, dark }, primary: '#575BF0', ... }
        ↓
 Imported by ThemeProvider or createTheme() consumer
        ↓

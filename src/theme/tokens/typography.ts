@@ -14,6 +14,7 @@ declare module '@mui/material/styles' {
     micro: React.CSSProperties;
     splashTitle: React.CSSProperties;
     splashSubtitle: React.CSSProperties;
+    hero: React.CSSProperties;
   }
   interface TypographyVariantsOptions {
     monoBody?: React.CSSProperties;
@@ -24,6 +25,7 @@ declare module '@mui/material/styles' {
     micro?: React.CSSProperties;
     splashTitle?: React.CSSProperties;
     splashSubtitle?: React.CSSProperties;
+    hero?: React.CSSProperties;
   }
 }
 
@@ -37,6 +39,7 @@ declare module '@mui/material/Typography' {
     micro: true;
     splashTitle: true;
     splashSubtitle: true;
+    hero: true;
   }
 }
 
@@ -60,11 +63,15 @@ export const typography = {
   button: { fontSize: '0.875rem', fontWeight: 500, textTransform: 'none' as const, letterSpacing: '0' },
   caption: { fontSize: '0.75rem', fontWeight: 500, lineHeight: 1.4 }, // 12px standard
   captionBold: { fontSize: '0.75rem', fontWeight: 600, lineHeight: 1.4 }, // 12px bold
+  overline: { fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' as const, lineHeight: 1.4 }, // 11px section labels
   micro: { fontSize: '0.625rem', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' as const, lineHeight: 1.2 }, // 10px uppercase badging
 
   // Custom Data Typography
   monoBody: { fontFamily: fonts.mono, fontSize: '0.8125rem', fontWeight: 400, lineHeight: 1.5 },
   monoCaption: { fontFamily: fonts.mono, fontSize: '0.75rem', fontWeight: 500, lineHeight: 1.4 },
+
+  // Dashboard KPI values only (design guide: `hero` is reserved for top-level KPI metrics). Not a page heading: h1-h6 stay compact.
+  hero: { fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1 },
 
   // Specialized Display
   splashTitle: { fontSize: '0.875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' as const, lineHeight: 1.5 }, // h6 with wider tracking

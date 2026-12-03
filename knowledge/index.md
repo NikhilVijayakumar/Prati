@@ -11,6 +11,6 @@ Concept frontmatter identifies revision-pinned source documents. The references 
 - [Architecture](architecture/) — component and provider structure.
 - [Concepts](concepts/) — theming, localization and prototype runtime.
 
-Visual design guidance, brand context, accessibility and component concepts are indexed under Concepts. These are documented intentions and require review against current code and the applicable product context.
+Visual design guidance, accessibility and component concepts are indexed under Concepts. These are documented intentions and require review against current code and the applicable product context.
 
 - [Practices](practices/) — design, architecture and security review.

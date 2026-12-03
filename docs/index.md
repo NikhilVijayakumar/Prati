@@ -26,14 +26,14 @@
 | Key | Value |
 |-----|-------|
 | Name | prati |
-| Version | 0.1.0 |
+| Version | 1.0.0 |
 | Type | React Design System + Component Library |
 | Build | Vite (ESM + UMD) |
 | Used By | astra (re-exports prati) |
 
 ## High-Level Vision
 
-Prati is the UI layer of the Astra ecosystem. It owns 47 React components organized by Atomic Design, Material UI 7 theming with BAVANS design tokens, and localization infrastructure (`LanguageContext`, `useLanguage`, `LanguageSelector`). The architecture layer ([Astra](https://github.com/NikhilVijayakumar/astra)) depends on Prati and provides state management, API patterns, and `LanguageProvider`.
+Prati is the UI layer of the Astra ecosystem. It owns 90 React components organized by Atomic Design, Material UI 7 theming with design tokens, and localization infrastructure (`LanguageContext`, `useLanguage`, `LanguageSelector`). The architecture layer ([Astra](https://github.com/NikhilVijayakumar/astra)) depends on Prati and provides state management, API patterns, and `LanguageProvider`.
 
 ## Dependency Stack
 
@@ -71,9 +71,9 @@ src/
 │       ├── themeData.ts            ← ThemeProviderProps type
 │       └── index.ts
 └── theme/
-    ├── appTheme.ts                 ← lightTheme, darkTheme, createAstraTheme
+    ├── appTheme.ts                 ← lightTheme, darkTheme, createPratiTheme
     ├── tokens/
-    │   ├── colors.ts               ← BAVANS color palette
+    │   ├── colors.ts               ← color palette
     │   ├── spacing.ts              ← 4px base spacing scale
     │   └── typography.ts           ← Inter + IBM Plex Mono type system
     └── index.ts
@@ -82,14 +82,14 @@ src/
 ## Feature Details
 
 ### Design Tokens (src/theme/tokens/)
-- **Colors:** Soft indigo primary (`#5A60F5`), Linear-style dark BG (`#0e1015`), semantic status
+- **Colors:** Indigo primary (`#575BF0` light / `#7678F3` dark), warm stone light and deep navy dark (`#0B1120`) surfaces, gold accent role, semantic status; contrast enforced by `colors.test.ts`
 - **Spacing:** Base 4px — `spacing.xs=1`, `spacing.md=2`, `spacing.lg=3` etc. (MUI 8px multiplier)
-- **Typography:** 8 standard + 8 custom variants (`monoBody`, `monoCaption`, `body2Medium`, `splashTitle`, `micro`, ...)
+- **Typography:** 8 standard + 10 custom variants (`monoBody`, `monoCaption`, `body2Medium`, `splashTitle`, `micro`, `overline`, `hero`, ...)
 
 ### Theming (src/common/theme/, src/theme/)
-- **Key:** `ThemeProvider`, `ThemeToggle`, `useTheme`, `lightTheme`, `darkTheme`, `createAstraTheme`
+- **Key:** `ThemeProvider`, `ThemeToggle`, `useTheme`, `lightTheme`, `darkTheme`, `createPratiTheme`
 - **Usage:** Wrap app with `<ThemeProvider lightTheme={...} darkTheme={...}>`
-- **Custom themes:** Use `createAstraTheme(lightOverrides, darkOverrides)` to merge with BAVANS tokens
+- **Custom themes:** Use `createPratiTheme(lightOverrides, darkOverrides)` to merge with the default tokens
 
 ### Localization (src/common/localization/)
 - **Key:** `LanguageContext`, `useLanguage()`, `LanguageSelector`
@@ -145,7 +145,6 @@ npm run build → Vite + vite-plugin-dts → dist/prati.es.js (externalizes reac
 - `docs/raw/design-system/rules/Premium UI Patterns.md`
 - `docs/raw/design-system/rules/theme.md`
 - `docs/raw/design-system/rules/atomic-rules.md`
-- `docs/raw/design-system/brand/` — BAVANS brand identity
 
 ### Components
 - `docs/raw/feature/components/atomic-design/` — tier definitions
@@ -186,5 +185,5 @@ See: `src/lib.ts`
 
 ## Maintenance
 
-- Version: 0.1.0
+- Version: 1.0.0
 - Consumed by: astra (`file:../Prati` locally)

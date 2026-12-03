@@ -18,7 +18,7 @@ Prati is a standalone UI library — it pairs with [Astra](https://github.com/Ni
 ## Features
 
 - **46 UI Components**: Atoms → Molecules → Organisms → Templates organized by Atomic Design
-- **Theming**: MUI 7 `ThemeProvider` with built-in light/dark token sets, `createAstraTheme` for brand overrides, persistent theme preference, and `ThemeToggle` component
+- **Theming**: MUI 7 `ThemeProvider` with built-in light/dark token sets, `createPratiTheme` for brand overrides, persistent theme preference, and `ThemeToggle` component
 - **Design Tokens**: Color palette, 8px base spacing scale (`spacing.xs`=8px, `spacing.md`=16px), and typography system
 - **Localization**: `LanguageProvider`, `useLanguage` hook, and `LanguageSelector` UI — runtime language switching with dictionary-based translations, no page reload required
 - **Proto Runtime**: Interactive prototype generation — navigation, mock data, local persistence, and workflow simulation for stakeholder review without a backend
@@ -45,6 +45,16 @@ The first registry release and trusted publishing require the account setup desc
   "@emotion/react": ">=11.0.0",
   "@emotion/styled": ">=11.0.0"
 }
+```
+
+Prati has **no dependency on xterm or on `@mui/x-charts`**. The two component groups that need them take a loader from your application, so apps that do not use them install nothing and their bundlers never look for those packages:
+
+```tsx
+// Terminal: install @xterm/xterm and @xterm/addon-fit, and import "@xterm/xterm/css/xterm.css" once
+<PtyTerminal loadXterm={async () => ({ Terminal: (await import("@xterm/xterm")).Terminal, FitAddon: (await import("@xterm/addon-fit")).FitAddon })} ... />
+
+// Charts: install @mui/x-charts
+<RankChart loadChart={() => import("@mui/x-charts/BarChart").then((m) => m.BarChart)} ... />   {/* LineChart for TrendChart, PieChart for ShareChart */}
 ```
 
 ## Quick Start
@@ -77,13 +87,13 @@ function App() {
 }
 ```
 
-Use `createAstraTheme` to merge your brand overrides with the default tokens:
+Use `createPratiTheme` to merge your brand overrides with the default tokens:
 
 ```tsx
-import { ThemeProvider, createAstraTheme } from "@nikhilvijayakumar/prati";
+import { ThemeProvider, createPratiTheme } from "@nikhilvijayakumar/prati";
 
-// createAstraTheme accepts light and dark override objects
-const { lightTheme, darkTheme } = createAstraTheme(
+// createPratiTheme accepts light and dark override objects
+const { lightTheme, darkTheme } = createPratiTheme(
   { palette: { primary: { main: "#FF5722" } } },
   { palette: { primary: { main: "#FF7043" } } }
 );
@@ -160,8 +170,8 @@ import { colors, spacing, typography, fonts } from "@nikhilvijayakumar/prati";
 // spacing.xs = 1   → 8px
 // spacing.md = 2   → 16px
 // spacing.internal = 0.5 → 4px (sub-unit)
-// colors.primary = '#5A60F5'
-// colors.background.dark = '#0e1015'
+// colors.modes.light.roles.primary.main = '#575BF0'
+// colors.background.dark = '#0B1120'
 ```
 
 ### 5. Template Renderer
@@ -180,24 +190,24 @@ const result = await renderer.render({
 ## Component Catalog
 
 **Atoms** — Fundamental UI primitives:
-`StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`
+`StatusDot`, `SeverityBadge`, `LoadingState`, `ErrorState`, `EmptyState`, `StatusMessage`, `LockedChip`
 
 **Molecules** — Composed functional units:
-`Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`
+`Card`, `Notification`, `TrendMetricCard`, `ImageViewer`, `JsonViewer`, `MdViewer`, `ConnectionBadge`, `ConfirmDialog`, `FormDialog`, `CopyBox`, `EditablePrompt`, `SectionHeader`, `BootStageCard`, `BootAnimatedHeader`, `MarkdownBody`, `LockToggle`, `TabbedPage`, `PartTabs`, `ImageThumb`, `AgentSelect`
 
-**Organisms** — Complex UI sections (32 components):
-`DataTable`, `FileTree`, `TerminalViewer`, `AudioPlayerBar`, `AnimatedHeroCharacter`, `CanvasNote`, `CanvasGroup`, `StatusActionCard`, `VersionHistorySelector`, `MultiPhaseWorkflowDiagram`, `FileViewerRouter`, `CsvViewer`, `EntryLayoutFrame`, `OperationHealthPanel`, `VerticalStepIndicator`, `InteractiveStepNode`, `FeatureSegmentCard`, `PlayableMediaCard`, `IconDescriptionListItem`, `ProfileRevealCard`, `StatusListRow`, `EntityConfidenceRow`, `AlertListItem`, `SummaryListItem`, `DecisionActionCard`, `WeeklyReportCard`, `ReviewDecisionDialog`, `MultiStepProgressIndicator`, `FormLayout`, `DrawerComponent`, `ToolbarComponent`, `TimelineNode`
+**Organisms** — Complex UI sections (58 components):
+`DataTable`, `FileTree`, `TerminalViewer`, `AudioPlayerBar`, `AnimatedHeroCharacter`, `CanvasNote`, `CanvasGroup`, `StatusActionCard`, `VersionHistorySelector`, `MultiPhaseWorkflowDiagram`, `FileViewerRouter`, `CsvViewer`, `EntryLayoutFrame`, `OperationHealthPanel`, `VerticalStepIndicator`, `InteractiveStepNode`, `FeatureSegmentCard`, `PlayableMediaCard`, `IconDescriptionListItem`, `ProfileRevealCard`, `StatusListRow`, `EntityConfidenceRow`, `AlertListItem`, `SummaryListItem`, `DecisionActionCard`, `WeeklyReportCard`, `ReviewDecisionDialog`, `MultiStepProgressIndicator`, `FormLayout`, `DrawerComponent`, `ToolbarComponent`, `TimelineNode`, `AsyncStateView`, `EntityListView`, `EntityCrudScreen`, `BootSequenceIndicator`, `SplashScreen`, `ScrollSpyNav`, `Slideshow`, `ImageGallery`, `PictureCard`, `StatusStepper`, `PromptPasteLoop`, `DiffViewer`, `FieldDiff`, `MarkdownPanes`, `AgentLauncher`, `PtyTerminal`, `TerminalTabs`, `JobList`, `ServiceStatusList`, `CheckedValueForm`, `FilterBar`, `MetricsTable`, `DrillDownPanel`, `RankChart`, `TrendChart`, `ShareChart`
 
 **Templates** — Page-level layouts:
-`PageHeader`, `SummaryPanel`, `HeroSection`
+`PageHeader`, `SummaryPanel`, `HeroSection`, `AppShell`
 
 ## Design System
 
-Prati enforces the BAVANS design language (Brand-Aligned Visual and Navigation System) — a curated set of color, spacing, and typography rules:
+Prati ships one default design system: a curated set of color, spacing, and typography rules:
 
-- **Colors**: Soft indigo primary (`#5A60F5`), Linear-style dark backgrounds (`#0e1015`), semantic status colors
-- **Spacing**: 8px base unit — use `spacing.*` tokens, never hardcode px values
-- **Typography**: Inter (sans) + IBM Plex Mono — 8 custom MUI variants including `monoBody`, `splashTitle`, `micro`
+- **Colors**: Indigo primary (`#575BF0` light / `#7678F3` dark), warm stone light and deep navy dark surfaces, a gold accent role, semantic status colors; every text/background pair is checked for WCAG 2.1 AA in `colors.test.ts`
+- **Spacing**: 4px base unit, 8px rhythm — use `spacing.*` tokens, never hardcode px values
+- **Typography**: Inter (sans) + IBM Plex Mono — custom MUI variants including `monoBody`, `splashTitle`, `micro`, `overline` and `hero` (dashboard KPIs)
 - **Rules**: Never hardcode colors. All components consume theme tokens. Always localize strings.
 
 See `docs/raw/design-system/rules/` for full design rules and checklist.
@@ -251,14 +261,14 @@ src/
   proto-runtime/    # Interactive prototype generator (navigation, persistence, mock data, workflows)
   services/         # Handlebars template renderer service
   templates/        # Handlebars templates (alert, otp-email, task-summary, base-layout)
-  theme/            # Design tokens (colors, spacing, typography) + appTheme + createAstraTheme
+  theme/            # Design tokens (colors, spacing, typography) + appTheme + createPratiTheme
   types/            # Shared TypeScript interfaces and types
   lib.ts            # Public entry point — all exports
 ```
 
 ## Documentation
 
-- `docs/raw/design-system/` — Brand guidelines, BAVANS design language, design rules
+- `docs/raw/design-system/` — Design guide, design rules, tokens
 - `docs/raw/feature/components/` — Component catalog by Atomic Design tier
 - `docs/raw/feature/theming/` — ThemeProvider, ThemeToggle, tokens
 - `docs/raw/feature/localization/` — LanguageProvider, translation patterns

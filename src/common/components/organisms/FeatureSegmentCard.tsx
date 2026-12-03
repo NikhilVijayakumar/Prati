@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import type { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 
 interface FeatureSegmentCardProps {
   title: string;
@@ -37,7 +37,7 @@ export const FeatureSegmentCard: React.FC<FeatureSegmentCardProps> = ({
         sx={{
           height: "100%",
           p: spacing.xl,
-          borderRadius: spacing.md,
+          borderRadius: radius.sm,
           position: "relative",
           overflow: "hidden",
           background: theme.palette.background.paper,

@@ -88,6 +88,8 @@ export default defineConfig({
     globals: true,
     environment: "happy-dom",
     setupFiles: "./vitest.setup.ts",
+    // Tests that import the whole public API (the barrel) take a few seconds when the suite runs in parallel.
+    testTimeout: 20000,
     coverage: {
       provider: "istanbul",
     },

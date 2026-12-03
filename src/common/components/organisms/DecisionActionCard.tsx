@@ -5,7 +5,7 @@ import {
   Typography,
   useTheme as useMuiTheme,
 } from "@mui/material";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 
 export interface DecisionAction {
   label: string;
@@ -37,7 +37,7 @@ export const DecisionActionCard: FC<DecisionActionCardProps> = ({
         backgroundColor: muiTheme.palette.background.paper,
         border: 1,
         borderColor: "divider",
-        borderRadius: spacing.xs,
+        borderRadius: radius.xs,
       }}
     >
       <Box

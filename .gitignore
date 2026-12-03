@@ -154,4 +154,8 @@ graphify-out/
 # Python bytecode
 __pycache__/
 *.pyc
+/audit/
+
+# Company logo asset: kept locally, not tracked
+docs/raw/design-system/logo/company_logo.svg
 /.playwright-mcp/

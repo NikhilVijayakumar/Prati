@@ -72,13 +72,15 @@ Tokens define spacing in 4px-base units. Responsive breakpoint values are not to
 
 | Token | Light | Dark | Contrast (light bg) | Contrast (dark bg) |
 |---|---|---|---|---|
-| Primary | #5A60F5 | #5A60F5 | ≥4.5:1 on white | ≥4.5:1 on dark bg |
-| Text Primary | #111318 | #EDEDEF | ≥4.5:1 on light bg | ≥4.5:1 on dark bg |
-| Text Secondary | #687076 | #8A8F98 | ≥4.5:1 on light bg | ≥4.5:1 on dark bg |
-| Error | #ED5F74 | #ED5F74 | ≥4.5:1 on white | ≥4.5:1 on dark bg |
-| Background L1 | #F5F5F7 | #0e1015 | — | — |
-| Background L2 | #FFFFFF | #16181D | — | — |
-| Background L3 | current | #1E2028 | — | — |
+| Primary | #575BF0 | #7678F3 | ≥4.5:1 on canvas and paper | ≥4.5:1 on canvas and paper |
+| Text Primary | #1C1917 | #F5F5F4 | ≥4.5:1 on light bg | ≥4.5:1 on dark bg |
+| Text Secondary | #57534E | #D6D3D1 | ≥4.5:1 on light bg | ≥4.5:1 on dark bg |
+| Error | #D82323 | #E35454 | ≥4.5:1 on canvas and paper | ≥4.5:1 on canvas and paper |
+| Background L1 | #F5F5F4 | #0B1120 | — | — |
+| Background L2 | #FAFAF9 | #151B2B | — | — |
+| Background L3 | current | #1E2436 | — | — |
+
+These pairs, every other role, the focus ring (3:1) and input outlines (3:1) are enforced by `src/theme/tokens/colors.test.ts`.
 
 No hardcoded color values in components; all consumption via `var(--color-*)` CSS variables.
 
@@ -89,7 +91,7 @@ Color roles:
 | Brand | Primary, Secondary |
 | Background | L1, L2, L3 |
 | Text | Primary, Secondary, Inverse |
-| Status | Error (#ED5F74), Warning (#F5A623), Success (#34C759), Info (#5A60F5) |
+| Status | Error (#D82323), Warning (#BE480A), Success (#117F3A), Info (#0275B0) in light mode; dark-mode values differ (see `colors.modes.dark`) |
 
 # Localization Design
 

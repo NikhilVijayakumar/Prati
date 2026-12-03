@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import type { FC } from "react";
 import { Box, Typography, useTheme as useMuiTheme } from "@mui/material";
-import { spacing } from "../../../theme/tokens/spacing";
+import { radius, spacing } from "../../../theme/tokens/spacing";
 
 export interface WeeklyReportCardLabels {
   improvedTitle: string;
@@ -75,7 +75,7 @@ export const WeeklyReportCard: FC<WeeklyReportCardProps> = ({
         backgroundColor: muiTheme.palette.background.paper,
         border: 1,
         borderColor: "divider",
-        borderRadius: spacing.xs,
+        borderRadius: radius.xs,
         p: spacing.lg,
         display: "flex",
         flexDirection: "column",

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { InteractiveStepNode } from './InteractiveStepNode';
+import { radius } from "../../../theme/tokens/spacing";
 
 export interface WorkflowStepData {
   id: string;
@@ -113,7 +114,7 @@ export const MultiPhaseWorkflowDiagram: React.FC<MultiPhaseWorkflowDiagramProps>
                 textAlign: 'center',
                 padding: '2rem',
                 background: theme.palette.background.paper,
-                borderRadius: theme.spacing(2),
+                borderRadius: radius.lg,
                 border: `1px solid ${theme.palette.divider}`,
                 backdropFilter: 'blur(10px)',
               }}
