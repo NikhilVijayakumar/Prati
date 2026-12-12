@@ -43,12 +43,12 @@ export const GraphExplorer = memo(({ nodes, edges, layout = 'layers', selectedId
         ...edges.filter((e) => ids.has(e.from) && ids.has(e.to)).map((e, i) => ({ data: { id: `e${i}`, source: e.to, target: e.from, rel: e.rel } })), // an arrow runs from what is needed to what needs it
       ],
       style: [
-        { selector: 'node', style: { label: 'data(label)', 'font-size': 10, color: theme.palette.text.primary, 'text-valign': 'bottom', 'text-margin-y': 4, 'text-wrap': 'ellipsis', 'text-max-width': '110px', 'background-color': theme.palette.background.paper, 'border-width': 2, 'border-color': 'data(color)', width: 22, height: 22 } },
+        { selector: 'node', style: { label: 'data(label)', 'font-size': 11, color: theme.palette.text.primary, 'text-valign': 'bottom', 'text-margin-y': 4, 'text-wrap': 'ellipsis', 'text-max-width': '110px', 'background-color': theme.palette.background.paper, 'border-width': 2, 'border-color': 'data(color)', width: 26, height: 26 } },
         ...Object.entries(SHAPES).map(([kind, shape]) => ({ selector: `node[kind = "${kind}"]`, style: { shape } as cytoscape.Css.Node })),
         { selector: 'node:selected', style: { 'border-width': 4, 'border-color': theme.palette.primary.main } },
         { selector: 'edge', style: { width: 1.2, 'line-color': theme.palette.divider, 'target-arrow-color': theme.palette.text.disabled, 'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'arrow-scale': 0.8 } },
       ],
-      layout: layout === 'force' ? { name: 'cose', animate: false } : { name: 'breadthfirst', directed: true, spacingFactor: 1.1, animate: false },
+      layout: layout === 'force' ? { name: 'cose', animate: false } : { name: 'breadthfirst', directed: true, spacingFactor: 1.5, avoidOverlap: true, padding: 24, animate: false },
       wheelSensitivity: 0.3,
     });
     c.on('tap', 'node', (ev) => { const n = byId.get(ev.target.id()); if (n) handlers.current.onSelect?.(n); });
