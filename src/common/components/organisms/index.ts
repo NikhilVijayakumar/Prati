@@ -57,3 +57,4 @@ export * from "./FilterBar";
 export * from "./MetricsTable";
 export * from "./DrillDownPanel";
 export * from "./Charts";
+export * from "./GraphExplorer";
