@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+Adds one component. No breaking changes.
+
+- **`GraphExplorer`** (organism, built on Cytoscape.js): shows nodes and links with a shape per kind, a colour per state, select and double-click-to-drill callbacks, a `layers` or `force` layout and a legend of the kinds shown. It is named for screen readers with its size. `cytoscape` is a new dependency and is bundled into the library.
+- Checked in a browser on a 178-task project; the test stubs the drawing library because jsdom has no canvas.
+
 ## 1.0.1
 
 Release-pipeline fix. There are no code changes since 1.0.0.
