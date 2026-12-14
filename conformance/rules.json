@@ -1,0 +1,15 @@
+{
+  "framework": "prati",
+  "version": "1",
+  "rules": [
+    {"id": "no-hard-coded-color", "kind": "forbid", "severity": "action", "title": "Hard-coded color",
+     "recommendation": "Use a theme token so light and dark both work", "pattern": "['\"]#[0-9a-fA-F]{3,8}['\"]",
+     "include": ["src/**/*.tsx", "src/**/*.ts"], "exclude": ["src/**/theme/**", "src/**/*.test.*"]},
+    {"id": "no-raw-mui", "kind": "forbid", "severity": "attention", "title": "Component imported from MUI, not Prati",
+     "recommendation": "Use the Prati component; add it to Prati if missing", "pattern": "from\\s+['\"]@mui/material",
+     "include": ["src/**/*.tsx"]},
+    {"id": "language-keys-match", "kind": "same-keys", "severity": "action", "title": "Language files have different keys",
+     "recommendation": "Add the missing translations", "pattern": "^\\s*['\"]([\\w.-]+)['\"]\\s*:",
+     "include": ["src/**/strings/*.ts"]}
+  ]
+}
